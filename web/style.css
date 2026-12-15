@@ -72,6 +72,8 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 99px; }
 .map-marker { display: grid; place-items: center; border: 2px solid white; box-shadow: 0 2px 6px #0005;
   border-radius: 50%; background: #a13e25; color: white; font: bold 1rem system-ui; }
 .map-marker.visited { background: var(--green); }
+.map-marker.locked { background: #f4b658; color: #163629; }
+.row-status.locked { color: #6b4c29; }
 .place-row { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: .75rem;
   border: 0; border-top: 1px solid var(--edge); border-radius: 0; text-align: left; padding: .75rem 0; }
 .place-row small { display: block; color: #4a665a; font-weight: 500; }

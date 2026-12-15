@@ -52,7 +52,7 @@ export function mountSteps(element) {
   const progress = element('step-progress');
   const next = element('next-goal');
   const status = element('step-status');
-  const button = element('step-toggle');
+  const button = element('motion-permission');
   let day = localDay(new Date());
   let total = null;
   let detector;
@@ -60,6 +60,7 @@ export function mountSteps(element) {
   let live = false;
   let sensorSeen = false;
   let hasStorage = true;
+  let requesting = false;
 
   function syncDay() {
     const today = localDay(new Date());
@@ -114,7 +115,6 @@ export function mountSteps(element) {
     clearTimeout(timeout);
     window.removeEventListener('devicemotion', measure);
     live = false;
-    button.textContent = 'Schritte zählen';
     if (message) status.textContent = message;
   }
 
@@ -125,42 +125,53 @@ export function mountSteps(element) {
     }, 3500);
   }
 
-  button.onclick = async () => {
-    if (live) { stop('Browserzählung pausiert.'); return; }
+  async function enableMotion(fromPermissionButton = false) {
+    if (document.hidden || live || requesting) return;
     const motion = window.DeviceMotionEvent;
     if (!motion || !window.isSecureContext) {
       stop('Schritte nicht verfügbar. Dieser Browser bietet keine Bewegungserfassung.');
       return;
     }
+    requesting = true;
     button.disabled = true;
     try {
       if (typeof motion.requestPermission === 'function' && await motion.requestPermission() !== 'granted') {
+        button.hidden = !fromPermissionButton;
         stop('Schritte nicht verfügbar. Bewegungszugriff abgelehnt.');
         return;
       }
       detector = stepDetector();
       sensorSeen = false;
       live = true;
-      button.textContent = 'Zählung pausieren';
+      button.hidden = true;
       status.textContent = 'Bewegungssensor wird gestartet …';
       window.addEventListener('devicemotion', measure);
       waitForSensor();
-    } catch { stop('Schritte nicht verfügbar. Bewegungszugriff fehlgeschlagen.'); }
-    finally { button.disabled = false; }
-  };
+    } catch {
+      button.hidden = false;
+      stop(fromPermissionButton ? 'Schritte nicht verfügbar. Bewegungszugriff fehlgeschlagen.'
+        : 'Erlaube den Bewegungszugriff einmalig, damit die Zählung automatisch startet.');
+    } finally {
+      requesting = false;
+      button.disabled = false;
+    }
+  }
+
+  button.onclick = () => enableMotion(true);
 
   document.addEventListener('visibilitychange', () => {
     render();
-    if (!live) return;
+    if (!live) { if (!document.hidden) enableMotion(); return; }
     clearTimeout(timeout);
     detector = stepDetector();
     sensorSeen = false;
     if (document.hidden) status.textContent = 'Browserzählung pausiert im Hintergrund.';
     else waitForSensor();
   });
-  window.addEventListener('pageshow', render);
+  window.addEventListener('pageshow', () => { render(); enableMotion(); });
   window.addEventListener('pagehide', () => stop('Browserzählung pausiert.'));
   window.addEventListener('storage', render);
   setInterval(render, 30000);
   render();
+  enableMotion();
 }

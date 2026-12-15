@@ -4,7 +4,7 @@ export const tiles = {
   maxZoom: 19,
 };
 
-// Fest gewählte Abfragezentren von West nach Ost. Diese Werte hängen nicht von der Karte oder GPS ab.
-export const searchCenters = [[51.0447, 13.7772], [51.0431, 13.7902], [51.0436, 13.8023]];
+// Fest gewählte Abfragezentren in Striesen und Gruna. Diese Werte hängen nicht von der Karte oder GPS ab.
+export const searchCenters = [[51.0447, 13.7772], [51.0431, 13.7902], [51.0436, 13.8023], [51.0345, 13.7917]];
 export const searchRadius = 1600;
 export const visitKey = 'striesen-zu-fuss:visited:v1';

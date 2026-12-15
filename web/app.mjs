@@ -1,5 +1,5 @@
-import { tiles } from './config.mjs';
-import { createTour, districtAt, loadVisits, saveVisits, searchCandidates, simulationSamples } from './domain.mjs';
+import { searchCenters, tiles } from './config.mjs';
+import { createTour, distanceInMeters, districtAt, loadVisits, saveVisits, searchCandidates, simulationSamples } from './domain.mjs';
 import { mountSteps } from './steps.mjs';
 
 const element = id => document.getElementById(id);
@@ -46,10 +46,10 @@ async function initialize() {
   const mapStatus = element('map-status');
   const dialog = element('place-dialog');
   const walkStatus = element('walk-status');
-  const walkButton = element('walk-toggle');
   const walkNotices = element('walk-notices');
   let active;
   let watch;
+  let locationBlocked = false;
   let tour;
   let simulationTimer;
   let simulatedPosition;
@@ -60,45 +60,60 @@ async function initialize() {
     mapStatus.textContent = message;
   }
 
-  function markerIcon(visited) {
+  function markerIcon(visited, locked) {
     return L.divIcon({
-      className: 'map-marker' + (visited ? ' visited' : ''),
-      html: visited ? '✓' : '•', iconSize: [31, 31], iconAnchor: [15, 15],
+      className: 'map-marker' + (visited ? ' visited' : locked ? ' locked' : ''),
+      html: visited ? '✓' : locked ? '○' : '•', iconSize: [31, 31], iconAnchor: [15, 15],
     });
   }
 
+  function updateDistance() {
+    const distance = element('detail-distance');
+    distance.hidden = !lastFix || !active;
+    if (distance.hidden) return;
+    const [lat, lon] = lastFix;
+    const meters = distanceInMeters(lat, lon, active.lat, active.lon);
+    distance.textContent = meters < 10 ? 'Du bist am Ziel.' : 'Ca. ' + Math.round(meters / 10) * 10 + ' m Luftlinie';
+  }
+
   function openPlace(place) {
-    if (!review && !revealed.has(place.id)) return;
     active = place;
     const district = districtAt(boundaries, place.lat, place.lon);
+    const locked = !review && !revealed.has(place.id);
     element('detail-meta').textContent = place.category + ' · ' + district.bez;
     element('detail-title').textContent = place.name;
     element('detail-meeting').textContent = place.meeting;
-    element('detail-excerpt').textContent = '„' + place.excerpt + '“';
-    element('detail-source').href = place.source;
+    element('detail-locked').hidden = !locked;
+    element('detail-excerpt').hidden = locked;
+    element('detail-excerpt').textContent = locked ? '' : '„' + place.excerpt + '“';
+    element('detail-sources').hidden = locked;
+    if (locked) element('detail-source').removeAttribute('href');
+    else element('detail-source').href = place.source;
+    updateDistance();
     updateVisitButton();
     if (!dialog.open) dialog.showModal();
   }
 
   function updateVisitButton() {
     const button = element('mark-visited');
-    button.hidden = review;
+    button.hidden = review || !revealed.has(active.id);
     button.disabled = visits.has(active.id);
     button.textContent = button.disabled ? '✓ Besucht' : 'Besucht';
   }
 
   function refreshPlaces() {
-    const visible = places.filter(place => review || revealed.has(place.id));
-    const rows = visible.map(place => {
+    const rows = places.map(place => {
       const visited = visits.has(place.id);
+      const locked = !review && !revealed.has(place.id);
+      const description = visited ? 'Besucht' : review ? 'Geprüft' : locked ? 'Ziel' : 'Entdeckt';
       if (map) {
         let marker = markers.get(place.id);
         if (!marker) {
-          marker = L.marker([place.lat, place.lon], { icon: markerIcon(visited), title: place.name }).addTo(map);
+          marker = L.marker([place.lat, place.lon], { icon: markerIcon(visited, locked), title: place.name }).addTo(map);
           marker.on('click', () => openPlace(place)).bindTooltip(place.name, { direction: 'top', offset: [0, -13] });
           markers.set(place.id, marker);
-        } else marker.setIcon(markerIcon(visited));
-        marker.getElement().setAttribute('aria-label', place.name + (visited ? ', besucht' : ', entdeckt'));
+        } else marker.setIcon(markerIcon(visited, locked));
+        marker.getElement().setAttribute('aria-label', place.name + ', ' + description.toLocaleLowerCase('de'));
       }
       const row = document.createElement('button');
       row.type = 'button';
@@ -109,22 +124,19 @@ async function initialize() {
       category.textContent = place.category;
       name.append(category);
       const status = document.createElement('span');
-      status.className = 'row-status' + (visited ? ' visited' : '');
-      status.textContent = visited ? '✓ Besucht' : review ? 'Geprüft' : 'Entdeckt';
+      status.className = 'row-status' + (visited ? ' visited' : locked ? ' locked' : '');
+      status.textContent = visited ? '✓ ' + description : description;
       row.append(name, status);
       row.onclick = () => openPlace(place);
       return row;
     });
-    if (rows.length === 0) {
-      const empty = document.createElement('p');
-      empty.textContent = 'Hier erscheinen deine Entdeckungen, wenn du in der Nähe warst.';
-      rows.push(empty);
-    }
+
     element('places').replaceChildren(...rows);
   }
 
   function setPosition(point) {
     lastFix = point;
+    if (dialog.open) updateDistance();
     if (!map) return;
     if (!point) {
       if (liveMarker) map.removeLayer(liveMarker);
@@ -158,6 +170,7 @@ async function initialize() {
     try { localStorage.setItem(revealKey, JSON.stringify([...revealed])); }
     catch { walkStatus.textContent = 'Ort entdeckt. Der Browser kann deinen Fund nicht dauerhaft speichern.'; }
     refreshPlaces();
+    if (dialog.open && active?.id === place.id) openPlace(place);
   }
 
   function addNotice(parent, place, label) {
@@ -169,46 +182,57 @@ async function initialize() {
     parent.append(item);
   }
 
-  function stopWalk(message) {
+  function pauseDiscovery() {
     if (watch !== undefined) navigator.geolocation.clearWatch(watch);
     watch = undefined;
-    tour?.stop();
-    tour = undefined;
     setPosition(undefined);
-    walkButton.textContent = 'Spaziergang starten';
-    walkStatus.textContent = message;
   }
 
-  walkButton.disabled = review;
-  walkButton.onclick = () => {
-    if (tour) { stopWalk('Spaziergang beendet.'); return; }
-    if (!navigator.geolocation) { walkStatus.textContent = 'Standort nicht verfügbar. Deine Schritte bleiben nutzbar.'; return; }
-    tour = createTour(places, boundaries, config, unlock);
-    walkNotices.replaceChildren();
-    walkButton.textContent = 'Spaziergang stoppen';
-    walkStatus.textContent = 'Spaziergang läuft. Lasse die Seite für die Ortserkennung geöffnet.';
-    watch = navigator.geolocation.watchPosition(({ coords, timestamp }) => {
-      if (!tour || document.hidden) return;
-      const age = Date.now() - timestamp;
-      if (age < 0 || age > config.maximumFixAgeMillis) return;
-      const { latitude: lat, longitude: lon, accuracy } = coords;
-      const inArea = districtAt(boundaries, lat, lon);
-      setPosition(inArea ? [lat, lon] : undefined);
-      walkStatus.textContent = !inArea ? 'Du bist außerhalb des Testgebiets.'
-        : accuracy > config.maximumAccuracyMeters ? 'GPS ist noch zu ungenau.'
-        : 'Spaziergang läuft. Nahe Orte werden automatisch entdeckt.';
-      const event = tour.sample({ lat, lon, accuracy, time: timestamp }, visits);
-      if (event) addNotice(walkNotices, event, 'Entdeckt · ');
-    }, error => {
-      if (error.code === error.PERMISSION_DENIED) {
-        stopWalk('Standortzugriff abgelehnt. Deine Schritte bleiben nutzbar.');
-      } else walkStatus.textContent = 'Warte auf einen Standortpunkt.';
-    }, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
-  };
-  window.addEventListener('pagehide', () => {
-    if (tour) stopWalk('Spaziergang beendet.');
-  });
+  function startDiscovery() {
+    if (review || document.hidden || watch !== undefined || locationBlocked) return;
+    if (!navigator.geolocation) {
+      walkStatus.textContent = 'Standort nicht verfügbar. Die Karte zeigt weiterhin alle Ziele.';
+      return;
+    }
+    tour ??= createTour(places, boundaries, config, unlock);
+    walkStatus.textContent = 'Standort wird ermittelt …';
+    try {
+      watch = navigator.geolocation.watchPosition(({ coords, timestamp }) => {
+        if (!tour || watch === undefined || document.hidden) return;
+        const age = Date.now() - timestamp;
+        if (age < 0 || age > config.maximumFixAgeMillis) return;
+        const { latitude: lat, longitude: lon, accuracy } = coords;
+        const inArea = districtAt(boundaries, lat, lon);
+        setPosition([lat, lon]);
+        walkStatus.textContent = !inArea ? 'Du bist außerhalb des Testgebiets.'
+          : accuracy > config.maximumAccuracyMeters ? 'GPS ist noch zu ungenau.'
+          : 'Ortserkennung aktiv.';
+        const event = tour.sample({ lat, lon, accuracy, time: timestamp }, visits);
+        if (event) addNotice(walkNotices, event, 'Entdeckt · ');
+      }, error => {
+        if (error.code === 1) {
+          locationBlocked = true;
+          pauseDiscovery();
+          walkStatus.textContent = 'Standortzugriff abgelehnt. Auf der Karte bleiben die Ziele sichtbar.';
+        } else walkStatus.textContent = 'Warte auf einen Standortpunkt.';
+      }, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
+    } catch {
+      pauseDiscovery();
+      walkStatus.textContent = 'Standort nicht verfügbar. Auf der Karte bleiben die Ziele sichtbar.';
+    }
+  }
 
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pauseDiscovery();
+    else startDiscovery();
+  });
+  window.addEventListener('pageshow', startDiscovery);
+  window.addEventListener('pagehide', () => {
+    pauseDiscovery();
+    tour?.stop();
+    tour = undefined;
+  });
+  startDiscovery();
   element('mark-visited').onclick = () => {
     if (review || !revealed.has(active.id)) return;
     const updated = new Set([...visits, active.id]);
@@ -269,7 +293,7 @@ async function initialize() {
       list.replaceChildren();
       try {
         const { hits, failed } = await searchCandidates(places, boundaries);
-        status.textContent = failed === 3 ? 'Wikipedia nicht erreichbar. Die eingebauten Orte bleiben verfügbar.' :
+        status.textContent = failed === searchCenters.length ? 'Wikipedia nicht erreichbar. Die eingebauten Orte bleiben verfügbar.' :
           hits.length + ' Treffer zur Prüfung.' + (failed ? ' Die Suche war teilweise erreichbar.' : '');
         for (const hit of hits) {
           const row = document.createElement('li');

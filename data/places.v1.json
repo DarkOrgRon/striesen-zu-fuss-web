@@ -76,6 +76,24 @@
       "meetingSource": "https://www.openstreetmap.org/way/1037969554",
       "accessSource": "https://striesener-friedhof-dresden.de/kontakt/",
       "source": "https://de.wikipedia.org/?curid=7504121"
+    },
+    {
+      "id": 4608087,
+      "revision": 224911781,
+      "title": "Gartenheimsiedlung (Dresden)",
+      "name": "Gartenheimsiedlung Gruna",
+      "articleCoordinates": {
+        "lon": 13.79288435,
+        "lat": 51.03484996
+      },
+      "lat": 51.035209,
+      "lon": 13.79337,
+      "district": "57",
+      "category": "Stadtgeschichte",
+      "excerpt": "Die Gartenheimsiedlung wurde in den Jahren 1920 bis 1926 um die Gartenheimallee durch den Bauverein Gartenheim errichtet.",
+      "meeting": "Öffentlicher Fußweg an der Gartenheimallee.",
+      "meetingSource": "https://www.openstreetmap.org/way/30697312",
+      "source": "https://de.wikipedia.org/?curid=4608087"
     }
   ]
 }

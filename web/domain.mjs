@@ -21,7 +21,7 @@ export function districtAt(boundaries, lat, lon) {
   })?.properties;
 }
 
-function distanceInMeters(lat, lon, targetLat, targetLon) {
+export function distanceInMeters(lat, lon, targetLat, targetLon) {
   const rad = Math.PI / 180;
   const a = Math.sin((targetLat - lat) * rad / 2) ** 2 +
     Math.cos(lat * rad) * Math.cos(targetLat * rad) * Math.sin((targetLon - lon) * rad / 2) ** 2;
