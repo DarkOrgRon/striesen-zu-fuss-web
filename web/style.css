@@ -60,6 +60,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 99px; }
 #next-goal { margin: .8rem 0; font-weight: 650; }
 #step-status, #walk-status, #map-status { font-size: .87rem; line-height: 1.45; }
 #step-status { margin-bottom: 0; }
+.step-source { margin-bottom: 0; font-size: .87rem; font-weight: 650; }
 #walk-status:empty { display: none; }
 .walk-panel, .places-panel, #review-tools, footer { padding: 1rem; }
 .walk-panel p { margin: .6rem 0; }

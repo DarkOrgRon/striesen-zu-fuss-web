@@ -1,4 +1,4 @@
-const cacheName = 'striesen-shell-v4';
+const cacheName = 'striesen-shell-v5';
 const shell = [
   './', './index.html', './vendor/leaflet.js', './vendor/leaflet.css', './web/style.css',
   './web/app.mjs', './web/steps.mjs', './web/domain.mjs', './web/config.mjs', './data/places.v1.json',
