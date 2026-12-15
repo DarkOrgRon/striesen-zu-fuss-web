@@ -1,0 +1,77 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #17352b;
+  background: #f5f4ed;
+  --forest: #163629;
+  --paper: #fffdf6;
+  --edge: #d7ddcb;
+  --orange: #a13e25;
+  --green: #2e644d;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: #24604a; text-underline-offset: .2em; }
+button, summary { cursor: pointer; }
+button {
+  background: var(--paper); color: inherit; border: 1px solid #aebba9;
+  border-radius: .65rem; min-height: 2.75rem; padding: .5rem .85rem;
+  font: inherit; font-weight: 650;
+}
+button:disabled { opacity: .65; cursor: default; }
+:focus-visible { outline: 3px solid #c05932; outline-offset: 3px; }
+.masthead {
+  background: var(--forest); color: #fffdf1; display: flex; justify-content: space-between;
+  align-items: end; gap: .75rem; padding: 1.65rem max(1rem, calc((100% - 76rem) / 2));
+}
+.masthead-links { display: grid; justify-items: end; gap: .55rem; text-align: right; }
+.masthead a { color: inherit; font-size: .85rem; }
+.masthead .download-link {
+  display: inline-flex; align-items: center; min-height: 2.75rem; white-space: nowrap;
+  padding: .5rem .75rem; border-radius: .65rem; background: #f4b658; color: #163629;
+  font-weight: 720; text-decoration: none;
+}
+.masthead p, .eyebrow { margin: 0 0 .4rem; font-size: .8rem; letter-spacing: .045em; font-weight: 650; }
+h1, h2 { font-family: Georgia, serif; margin: 0; font-weight: 600; }
+h1 { font-size: clamp(2.05rem, 5vw, 3.45rem); line-height: 1; }
+h2 { font-size: 1.65rem; }
+main { margin: auto; width: min(76rem, calc(100% - 2rem)); padding: 1.25rem 0 2rem; display: grid; gap: 1rem; }
+.map-panel, .places-panel, details, footer { background: var(--paper); border: 1px solid var(--edge); border-radius: .9rem; }
+.map-panel { position: relative; overflow: hidden; }
+#map { height: min(65vh, 37rem); min-height: 20rem; background: #e4e9dc; }
+.map-actions { position: absolute; z-index: 500; top: .65rem; right: .65rem; display: flex; flex-wrap: wrap; gap: .35rem; justify-content: end; }
+.map-actions button { box-shadow: 0 1px 5px #16362922; font-size: .82rem; }
+.map-caption, .message { margin: 0; padding: .65rem .85rem; font-size: .83rem; }
+.message:empty, .message:has(span):not(:has(span:not(:empty))) { display: none; }
+.message span:not(:empty) { display: block; }
+.dot, .boundary { display: inline-block; vertical-align: middle; margin-right: .25rem; }
+.dot { height: .7rem; width: .7rem; border-radius: 50%; background: var(--orange); }
+.dot.visited { background: var(--green); margin-left: .55rem; }
+.boundary { border-top: 2px dashed #416750; width: 1.05rem; margin-left: .55rem; }
+.map-marker { display: grid; place-items: center; border: 2px solid white; box-shadow: 0 2px 6px #0005;
+  border-radius: 50%; background: var(--orange); color: white; font: bold 1rem system-ui; }
+.map-marker.visited { background: var(--green); }
+.places-panel, footer { padding: 1rem; }
+.section-title { margin-bottom: .65rem; display: flex; justify-content: space-between; align-items: baseline; gap: .4rem; }
+#visited-count { font-size: .8rem; white-space: nowrap; }
+.place-row { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: .75rem;
+  border: 0; border-top: 1px solid var(--edge); border-radius: 0; text-align: left; padding: .8rem 0; }
+.place-row small { display: block; color: #4a665a; font-weight: 500; }
+.row-status { white-space: nowrap; font-size: .78rem; color: var(--orange); }
+.row-status.visited { color: var(--green); }
+.tools { display: grid; gap: .65rem; align-items: start; }
+details { padding: .8rem 1rem; }
+summary { font-weight: 650; min-height: 1.6rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+footer p { font-size: .9rem; line-height: 1.55; }
+dialog { border: 1px solid var(--edge); border-radius: 1rem; color: inherit; width: min(31rem, calc(100% - 2rem)); background: var(--paper); padding: 1.35rem; }
+dialog::backdrop { background: #122a24aa; }
+dialog .close { position: absolute; top: .75rem; right: .75rem; }
+#detail-title { padding-right: 2.5rem; }
+blockquote { border-left: 3px solid #a9ba9d; margin: 1rem 0; padding: .45rem .8rem; line-height: 1.55; }
+.primary { background: var(--forest); color: white; }
+@media (min-width: 62rem) {
+  main { grid-template-columns: minmax(0, 2.2fr) minmax(17rem, 1fr); align-items: start; }
+  .tools, footer { grid-column: 1 / -1; }
+  .tools { grid-template-columns: 1fr 1fr; }
+}

@@ -1,0 +1,119 @@
+import { searchCenters, searchRadius, visitKey } from './config.mjs';
+
+function inRing(lon, lat, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [x, y] = ring[i];
+    const [previousX, previousY] = ring[j];
+    if ((y > lat) !== (previousY > lat) &&
+        lon < (previousX - x) * (lat - y) / (previousY - y) + x) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
+
+export function districtAt(boundaries, lat, lon) {
+  return boundaries.features.find(({ geometry }) => {
+    const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+    return polygons.some(([outer, ...holes]) =>
+      inRing(lon, lat, outer) && !holes.some(hole => inRing(lon, lat, hole)));
+  })?.properties;
+}
+
+function distanceInMeters(lat, lon, targetLat, targetLon) {
+  const rad = Math.PI / 180;
+  const a = Math.sin((targetLat - lat) * rad / 2) ** 2 +
+    Math.cos(lat * rad) * Math.cos(targetLat * rad) * Math.sin((targetLon - lon) * rad / 2) ** 2;
+  return 12742000 * Math.asin(Math.min(1, Math.sqrt(a)));
+}
+
+export function createTour(places, boundaries, config) {
+  const notified = new Set();
+  let previousTime = -Infinity;
+  let previousId;
+  let consecutive = 0;
+  let lastNotice = -Infinity;
+  let running = true;
+  return {
+    stop() { running = false; },
+    sample({ lat, lon, accuracy, time }, visited) {
+      if (!running || !Number.isFinite(time) || time <= previousTime) return undefined;
+      if (time - previousTime > config.maximumFixGapMillis) consecutive = 0;
+      previousTime = time;
+      const eligible = Number.isFinite(accuracy) && accuracy > 0 &&
+        accuracy <= config.maximumAccuracyMeters && districtAt(boundaries, lat, lon);
+      const nearest = eligible && places
+        .filter(place => !visited.has(place.id) && !notified.has(place.id))
+        .map(place => ({ place, distance: distanceInMeters(lat, lon, place.lat, place.lon) }))
+        .filter(({ distance }) => distance <= config.radiusMeters)
+        .sort((a, b) => a.distance - b.distance || a.place.id - b.place.id)[0]?.place;
+      if (!nearest) {
+        previousId = undefined;
+        consecutive = 0;
+        return undefined;
+      }
+      consecutive = nearest.id === previousId ? consecutive + 1 : 1;
+      previousId = nearest.id;
+      if (consecutive < config.requiredFixes || notified.size >= config.maximumNotices ||
+          time - lastNotice < config.minimumIntervalMillis) return undefined;
+      notified.add(nearest.id);
+      lastNotice = time;
+      consecutive = 0;
+      return nearest;
+    },
+  };
+}
+
+export function loadVisits(storage) {
+  const rows = JSON.parse(storage.getItem(visitKey) ?? '[]');
+  return new Set(Array.isArray(rows) ? rows.filter(id => Number.isSafeInteger(id) && id > 0) : []);
+}
+
+export function saveVisits(storage, visits) {
+  storage.setItem(visitKey, JSON.stringify([...visits]));
+}
+
+export async function searchCandidates(places, boundaries, fetcher = fetch) {
+  const seen = new Set(places.map(place => place.id));
+  const jobs = searchCenters.map(async ([lat, lon]) => {
+    const uri = new URL('https://de.wikipedia.org/w/api.php');
+    uri.search = new URLSearchParams({
+      action: 'query', list: 'geosearch', gscoord: lat + '|' + lon, gsradius: searchRadius,
+      gslimit: 100, gsnamespace: 0, format: 'json', origin: '*',
+    });
+    const response = await fetcher(uri, { signal: AbortSignal.timeout(8000), referrerPolicy: 'no-referrer' });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    if (!Array.isArray(data.query?.geosearch)) throw new Error('GeoSearch-Antwort fehlt');
+    return data.query.geosearch;
+  });
+  const results = await Promise.allSettled(jobs);
+  const hits = [];
+  let failed = 0;
+  for (const result of results) {
+    if (result.status === 'rejected') { failed++; continue; }
+    for (const { pageid, title, lat, lon } of result.value) {
+      if (seen.has(pageid) || !districtAt(boundaries, lat, lon)) continue;
+      seen.add(pageid);
+      hits.push({ pageid, title, lat, lon });
+    }
+  }
+  hits.sort((a, b) => a.title.localeCompare(b.title, 'de'));
+  return { hits, failed };
+}
+
+export function* simulationSamples(places) {
+  const west = places.find(place => place.id === 1351710);
+  const east = places.find(place => place.id === 4566470);
+  const fix = (lat, lon, accuracy, seconds, label) => ({ lat, lon, accuracy, time: seconds * 1000, label });
+  yield fix(51.0487, 13.7724, 8, 0, 'Außerhalb des Testgebiets');
+  yield fix(west.lat, west.lon, 75, 120, 'Herz-Jesu-Kirche · ungenaues GPS');
+  yield fix(west.lat, west.lon, 9, 126, 'Herz-Jesu-Kirche · erster genauer Punkt');
+  yield fix(west.lat, west.lon + 0.00002, 8, 132, 'Herz-Jesu-Kirche · zweiter genauer Punkt');
+  yield fix(west.lat, west.lon, 8, 138, 'Herz-Jesu-Kirche · Kontrollpunkt');
+  yield fix(51.0437, 13.7884, 8, 470, 'Auf dem Weg Richtung Ernemann-Werke');
+  yield fix(east.lat, east.lon, 8, 1120, 'Ernemann-Werke · erster genauer Punkt');
+  yield fix(east.lat - 0.00002, east.lon, 8, 1126, 'Ernemann-Werke · zweiter genauer Punkt');
+  yield fix(east.lat, east.lon, 8, 1132, 'Ernemann-Werke · Kontrollpunkt');
+}

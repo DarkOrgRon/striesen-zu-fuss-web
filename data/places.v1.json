@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "checked": "2026-12-15",
+  "textLicense": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+  "places": [
+    {
+      "id": 1351710,
+      "revision": 267750405,
+      "title": "Herz-Jesu-Kirche (Dresden)",
+      "name": "Herz-Jesu-Kirche",
+      "articleCoordinates": {
+        "lat": 51.04596944,
+        "lon": 13.77546389
+      },
+      "lat": 51.046008,
+      "lon": 13.775842,
+      "district": "54",
+      "category": "Kirche",
+      "excerpt": "Die katholische Herz-Jesu-Kirche in Dresden wurde vom Architekten August Menken entworfen und 1905 eingeweiht.",
+      "meeting": "Krenkelstraße, auf dem Gehweg vor dem seitlichen Kirchentor.",
+      "meetingSource": "https://www.openstreetmap.org/way/252851054",
+      "source": "https://de.wikipedia.org/?curid=1351710"
+    },
+    {
+      "id": 4566470,
+      "revision": 267106498,
+      "title": "Ernemann-Werke",
+      "name": "Ernemann-Werke",
+      "articleCoordinates": {
+        "lat": 51.042046,
+        "lon": 13.797813
+      },
+      "lat": 51.04225,
+      "lon": 13.79813,
+      "district": "52",
+      "category": "Industriekultur",
+      "excerpt": "Bis 1992 wurde das Werk durch Pentacon für die Herstellung von Fotoapparaten genutzt.",
+      "meeting": "Nordgehweg der Schandauer Straße gegenüber dem Ernemann-Bau. Nur von außen ansehen. Bei Sperrung weitergehen.",
+      "meetingSource": "https://www.openstreetmap.org/way/387587210",
+      "accessSource": "https://tsd.de/bau-ausblick",
+      "source": "https://de.wikipedia.org/?curid=4566470"
+    },
+    {
+      "id": 4578232,
+      "revision": 263498131,
+      "title": "Versöhnungskirche (Dresden)",
+      "name": "Versöhnungskirche",
+      "articleCoordinates": {
+        "lat": 51.04231944,
+        "lon": 13.7991
+      },
+      "lat": 51.04195,
+      "lon": 13.79908,
+      "district": "52",
+      "category": "Kirche",
+      "excerpt": "Der Sakralbau verbindet romanische und gotische Motive mit denen des Jugendstils.",
+      "meeting": "Nordgehweg der Schandauer Straße auf Höhe der Kirche.",
+      "meetingSource": "https://www.openstreetmap.org/way/387587210",
+      "source": "https://de.wikipedia.org/?curid=4578232"
+    },
+    {
+      "id": 7504121,
+      "revision": 264408485,
+      "title": "Striesener Friedhof",
+      "name": "Striesener Friedhof",
+      "articleCoordinates": {
+        "lat": 51.03837,
+        "lon": 13.79804
+      },
+      "lat": 51.039416,
+      "lon": 13.799343,
+      "district": "53",
+      "category": "Friedhof",
+      "excerpt": "Der Striesener Friedhof wurde am 16. Juli 1883 eingeweiht, die erste Bestattung fand jedoch vermutlich erst vier Monate später statt.",
+      "meeting": "Westlicher Gehweg am Ende der Gottleubaer Straße, vor der Zufahrt zu Friedhof und Gärtnerei.",
+      "meetingSource": "https://www.openstreetmap.org/way/1037969554",
+      "accessSource": "https://striesener-friedhof-dresden.de/kontakt/",
+      "source": "https://de.wikipedia.org/?curid=7504121"
+    }
+  ]
+}

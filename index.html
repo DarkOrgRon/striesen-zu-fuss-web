@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163629">
+  <title>Striesen zu Fuß</title>
+  <link rel="icon" type="image/png" href="web/icon-192.png">
+  <link rel="apple-touch-icon" href="web/icon-192.png">
+  <link rel="manifest" href="web/app.webmanifest">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="web/style.css">
+  <script defer src="vendor/leaflet.js"></script>
+  <script type="module" src="web/app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div><p>Dresden · Stadtteile 52–54</p><h1>Striesen zu Fuß</h1></div>
+    <nav class="masthead-links" aria-label="App und Datenschutz">
+      <a class="download-link" href="https://github.com/DarkOrgRon/striesen-zu-fuss/releases/download/v0.1.1-debug/striesen-zu-fuss-0.1.1-debug.apk">Android-App laden</a>
+      <a href="#datenschutz">Datenschutz</a>
+    </nav>
+  </header>
+  <main>
+    <section class="map-panel" aria-label="Karte von Striesen">
+      <div id="map" aria-label="Interaktive Karte mit Treffpunkten in Striesen"></div>
+      <div class="map-actions">
+        <button id="overview" type="button">Ganz Striesen</button>
+        <button id="locate" type="button">Mein Standort</button>
+      </div>
+      <p class="map-caption"><span class="dot"></span> Offen <span class="dot visited"></span> Besucht <span class="boundary"></span> Stadtteilgrenzen</p>
+      <p id="map-status" class="message" role="status"></p>
+    </section>
+    <section class="places-panel" aria-labelledby="places-title">
+      <div class="section-title"><h2 id="places-title">Orte entdecken</h2><span id="visited-count"></span></div>
+      <div id="places"></div>
+    </section>
+    <section class="tools" aria-label="Prüfwerkzeuge">
+      <details>
+        <summary>Spaziergang simulieren</summary>
+        <p>Simulationsmodus mit fiktiven GPS-Punkten und beschleunigter Uhr. Die Meldungen erscheinen hier in der Karte.</p>
+        <div class="actions">
+          <button type="button" id="simulate">Simulation starten</button>
+          <button type="button" id="stop-sim" disabled>Simulation stoppen</button>
+        </div>
+        <p id="simulation-status" role="status"></p>
+        <ul id="simulation-events"></ul>
+      </details>
+      <details>
+        <summary>Wikipedia-Kandidaten prüfen</summary>
+        <p>Die Suche nutzt feste Gebietsabfragen. Neue Treffer bleiben zur Prüfung in dieser Liste.</p>
+        <button type="button" id="discover">Kandidaten suchen</button>
+        <p id="search-status" role="status"></p>
+        <ul id="candidates"></ul>
+      </details>
+    </section>
+    <footer id="datenschutz">
+      <h2>Datenschutz und Quellen</h2>
+      <p>Besuche bleiben in diesem Browser gespeichert. Der optionale Standort wird einmal abgefragt und nur im Browser verwendet. Beim Kartenabruf erhält der Kachelanbieter den angezeigten Ausschnitt und die Verbindungsdaten. Wikipedia erhält bei der Kandidatensuche feste Gebietspunkte. Beim Besuch der öffentlichen Karte protokolliert GitHub Pages IP-Adressen zu Sicherheitszwecken.</p>
+      <p><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a> · <a href="https://www.govdata.de/suche/daten/stadtteilecf51d">Stadtteilgrenzen: Landeshauptstadt Dresden</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">Wikipedia-Auszüge: CC BY-SA 4.0</a></p>
+    </footer>
+  </main>
+  <dialog id="place-dialog" aria-labelledby="detail-title">
+    <form method="dialog"><button class="close" aria-label="Schließen">×</button></form>
+    <p id="detail-meta" class="eyebrow"></p>
+    <h2 id="detail-title"></h2>
+    <p id="detail-meeting"></p>
+    <blockquote id="detail-excerpt"></blockquote>
+    <p><a id="detail-source" target="_blank" rel="noopener noreferrer">Wikipedia-Artikel</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a></p>
+    <button id="mark-visited" class="primary" type="button">Besucht</button>
+  </dialog>
+</body>
+</html>

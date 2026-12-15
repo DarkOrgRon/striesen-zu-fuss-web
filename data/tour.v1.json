@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "radiusMeters": 100,
+  "requiredFixes": 2,
+  "maximumAccuracyMeters": 35,
+  "minimumIntervalMillis": 600000,
+  "maximumNotices": 2,
+  "maximumFixAgeMillis": 15000,
+  "maximumFixGapMillis": 30000,
+  "locationIntervalMillis": 6000
+}
