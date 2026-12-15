@@ -28,7 +28,9 @@ function distanceInMeters(lat, lon, targetLat, targetLon) {
   return 12742000 * Math.asin(Math.min(1, Math.sqrt(a)));
 }
 
-export function createTour(places, boundaries, config) {
+export function createTour(places, boundaries, config, onDiscover = () => {}) {
+  const revealed = new Set();
+  let seen = new Map();
   const notified = new Set();
   let previousTime = -Infinity;
   let previousId;
@@ -39,15 +41,29 @@ export function createTour(places, boundaries, config) {
     stop() { running = false; },
     sample({ lat, lon, accuracy, time }, visited) {
       if (!running || !Number.isFinite(time) || time <= previousTime) return undefined;
-      if (time - previousTime > config.maximumFixGapMillis) consecutive = 0;
+      if (time - previousTime > config.maximumFixGapMillis) {
+        consecutive = 0;
+        seen.clear();
+      }
       previousTime = time;
       const eligible = Number.isFinite(accuracy) && accuracy > 0 &&
         accuracy <= config.maximumAccuracyMeters && districtAt(boundaries, lat, lon);
-      const nearest = eligible && places
-        .filter(place => !visited.has(place.id) && !notified.has(place.id))
+      const nearby = eligible ? places
         .map(place => ({ place, distance: distanceInMeters(lat, lon, place.lat, place.lon) }))
         .filter(({ distance }) => distance <= config.radiusMeters)
-        .sort((a, b) => a.distance - b.distance || a.place.id - b.place.id)[0]?.place;
+        .sort((a, b) => a.distance - b.distance || a.place.id - b.place.id) : [];
+      const nextSeen = new Map();
+      for (const { place } of nearby) {
+        if (revealed.has(place.id)) continue;
+        const count = (seen.get(place.id) ?? 0) + 1;
+        if (count < config.requiredFixes) nextSeen.set(place.id, count);
+        else {
+          revealed.add(place.id);
+          onDiscover(place);
+        }
+      }
+      seen = nextSeen;
+      const nearest = nearby.find(({ place }) => !visited.has(place.id) && !notified.has(place.id))?.place;
       if (!nearest) {
         previousId = undefined;
         consecutive = 0;

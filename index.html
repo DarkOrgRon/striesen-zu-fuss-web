@@ -15,49 +15,69 @@
 </head>
 <body>
   <header class="masthead">
-    <div><p>Dresden · Stadtteile 52–54</p><h1>Striesen zu Fuß</h1></div>
-    <nav class="masthead-links" aria-label="App und Datenschutz">
-      <a class="download-link" href="https://github.com/DarkOrgRon/striesen-zu-fuss/releases/download/v0.1.1-debug/striesen-zu-fuss-0.1.1-debug.apk">Android-App laden</a>
-      <a href="#datenschutz">Datenschutz</a>
-    </nav>
+    <img src="web/icon-192.png" alt="" width="48" height="48">
+    <h1>Striesen zu Fuß</h1>
   </header>
   <main>
-    <section class="map-panel" aria-label="Karte von Striesen">
-      <div id="map" aria-label="Interaktive Karte mit Treffpunkten in Striesen"></div>
-      <div class="map-actions">
-        <button id="overview" type="button">Ganz Striesen</button>
-        <button id="locate" type="button">Mein Standort</button>
+    <nav class="tabs" aria-label="Ansichten">
+      <a id="tab-today" href="#heute" aria-current="page">Heute</a>
+      <a id="tab-map" href="#karte">Karte</a>
+    </nav>
+    <section id="heute" aria-labelledby="steps-title">
+      <div class="steps-panel">
+        <h2 id="steps-title">Schritte heute</h2>
+        <p id="step-count" class="step-count">–</p>
+        <label for="step-progress" id="step-goal">Tagesziel · 10.000 Schritte</label>
+        <progress id="step-progress" max="10000" value="0" aria-labelledby="step-goal"></progress>
+        <ul class="milestones" aria-label="Schrittabzeichen">
+          <li data-steps="3000">3.000</li><li data-steps="6000">6.000</li><li data-steps="10000">10.000</li>
+        </ul>
+        <p id="next-goal">Erstes Abzeichen bei 3.000 Schritten.</p>
+        <button id="step-toggle" type="button" class="primary">Schritte zählen</button>
+        <p id="step-status" role="status">Die Browserzählung läuft bei geöffneter Seite und eingeschaltetem Display.</p>
       </div>
-      <p class="map-caption"><span class="dot"></span> Offen <span class="dot visited"></span> Besucht <span class="boundary"></span> Stadtteilgrenzen</p>
-      <p id="map-status" class="message" role="status"></p>
+      <section class="walk-panel" aria-labelledby="walk-title">
+        <h2 id="walk-title">Striesen entdecken</h2>
+        <p>Starte beim Losgehen die Ortserkennung. Entdeckte Orte erscheinen auf deiner Karte.</p>
+        <button id="walk-toggle" type="button" disabled>Spaziergang starten</button>
+        <p id="walk-status" role="status"></p>
+        <div id="walk-notices"></div>
+      </section>
     </section>
-    <section class="places-panel" aria-labelledby="places-title">
-      <div class="section-title"><h2 id="places-title">Orte entdecken</h2><span id="visited-count"></span></div>
-      <div id="places"></div>
-    </section>
-    <section class="tools" aria-label="Prüfwerkzeuge">
-      <details>
-        <summary>Spaziergang simulieren</summary>
-        <p>Simulationsmodus mit fiktiven GPS-Punkten und beschleunigter Uhr. Die Meldungen erscheinen hier in der Karte.</p>
-        <div class="actions">
+    <section id="karte" aria-label="Karte von Striesen" hidden>
+      <div id="map-panel" class="map-panel">
+        <div id="map" aria-label="Interaktive Karte mit entdeckten Orten in Striesen"></div>
+        <button id="overview" class="map-overview" type="button" disabled>Ganz Striesen</button>
+        <p id="map-status" role="status" hidden></p>
+      </div>
+      <section class="places-panel" aria-labelledby="places-title">
+        <h2 id="places-title">Entdeckte Orte</h2>
+        <div id="places"><p>Hier erscheinen deine Entdeckungen, wenn du in der Nähe warst.</p></div>
+      </section>
+      <section id="review-tools" hidden aria-label="Datenprüfung">
+        <h2>Datenprüfung</h2>
+        <p>Hier sind die geprüften Startorte und simulierte Messpunkte sichtbar.</p>
+        <details>
+          <summary>Spaziergang simulieren</summary>
           <button type="button" id="simulate">Simulation starten</button>
           <button type="button" id="stop-sim" disabled>Simulation stoppen</button>
-        </div>
-        <p id="simulation-status" role="status"></p>
-        <ul id="simulation-events"></ul>
-      </details>
-      <details>
-        <summary>Wikipedia-Kandidaten prüfen</summary>
-        <p>Die Suche nutzt feste Gebietsabfragen. Neue Treffer bleiben zur Prüfung in dieser Liste.</p>
-        <button type="button" id="discover">Kandidaten suchen</button>
-        <p id="search-status" role="status"></p>
-        <ul id="candidates"></ul>
-      </details>
+          <p id="simulation-status" role="status"></p>
+          <ul id="simulation-events"></ul>
+        </details>
+        <details>
+          <summary>Wikipedia-Kandidaten prüfen</summary>
+          <button type="button" id="discover">Kandidaten suchen</button>
+          <p id="search-status" role="status"></p>
+          <ul id="candidates"></ul>
+        </details>
+      </section>
     </section>
-    <footer id="datenschutz">
-      <h2>Datenschutz und Quellen</h2>
-      <p>Besuche bleiben in diesem Browser gespeichert. Der optionale Standort wird einmal abgefragt und nur im Browser verwendet. Beim Kartenabruf erhält der Kachelanbieter den angezeigten Ausschnitt und die Verbindungsdaten. Wikipedia erhält bei der Kandidatensuche feste Gebietspunkte. Beim Besuch der öffentlichen Karte protokolliert GitHub Pages IP-Adressen zu Sicherheitszwecken.</p>
-      <p><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a> · <a href="https://www.govdata.de/suche/daten/stadtteilecf51d">Stadtteilgrenzen: Landeshauptstadt Dresden</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">Wikipedia-Auszüge: CC BY-SA 4.0</a></p>
+    <footer>
+      <details>
+        <summary>Datenschutz und Quellen</summary>
+        <p>Schrittzahl, Entdeckungen und Besuche bleiben in diesem Browser. Die Ortserkennung verwendet Standortpunkte nur während des gestarteten Spaziergangs. Beim Kartenabruf erhält der Kachelanbieter den angezeigten Ausschnitt und Verbindungsdaten. GitHub Pages protokolliert IP-Adressen zu Sicherheitszwecken.</p>
+        <p><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a> · <a href="https://www.govdata.de/suche/daten/stadtteilecf51d">Stadtteilgrenzen: Landeshauptstadt Dresden</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">Wikipedia-Auszüge: CC BY-SA 4.0</a></p>
+      </details>
     </footer>
   </main>
   <dialog id="place-dialog" aria-labelledby="detail-title">

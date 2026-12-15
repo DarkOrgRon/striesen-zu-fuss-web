@@ -1,7 +1,7 @@
-const cacheName = 'striesen-shell-v2';
+const cacheName = 'striesen-shell-v3';
 const shell = [
   './', './index.html', './vendor/leaflet.js', './vendor/leaflet.css', './web/style.css',
-  './web/app.mjs', './web/domain.mjs', './web/config.mjs', './data/places.v1.json',
+  './web/app.mjs', './web/steps.mjs', './web/domain.mjs', './web/config.mjs', './data/places.v1.json',
   './web/app.webmanifest', './web/icon-192.png', './web/icon-512.png',
   './data/striesen.v1.geojson', './data/tour.v1.json',
 ];
