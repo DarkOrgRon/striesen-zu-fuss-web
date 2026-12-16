@@ -43,6 +43,9 @@ async function initialize() {
   let liveMarker;
   let lastFix;
   const markers = new Map();
+  let selectedCategory = '';
+  let selectedTopic = '';
+  const categories = [...new Set(places.map(place => place.category))].sort((a, b) => a.localeCompare(b, 'de'));
   const mapStatus = element('map-status');
   const dialog = element('place-dialog');
   const walkStatus = element('walk-status');
@@ -77,6 +80,7 @@ async function initialize() {
   }
 
   function openPlace(place) {
+    if (active?.id !== place.id) selectedTopic = '';
     active = place;
     const district = districtAt(boundaries, place.lat, place.lon);
     const locked = !review && !revealed.has(place.id);
@@ -84,14 +88,70 @@ async function initialize() {
     element('detail-title').textContent = place.name;
     element('detail-meeting').textContent = place.meeting;
     element('detail-locked').hidden = !locked;
-    element('detail-excerpt').hidden = locked;
-    element('detail-excerpt').textContent = locked ? '' : '„' + place.excerpt + '“';
+    renderSpotContent(place, locked);
     element('detail-sources').hidden = locked;
     if (locked) element('detail-source').removeAttribute('href');
     else element('detail-source').href = place.source;
     updateDistance();
     updateVisitButton();
     if (!dialog.open) dialog.showModal();
+  }
+
+  function choice(label, selected, action) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.setAttribute('aria-pressed', String(selected));
+    button.onclick = action;
+    return button;
+  }
+
+  function renderSpotContent(place, locked) {
+    const photo = element('detail-photo');
+    const image = photo.querySelector('img');
+    const credit = photo.querySelector('figcaption');
+    photo.hidden = locked || !place.photo;
+    credit.replaceChildren();
+    if (photo.hidden) image.removeAttribute('src');
+    else {
+      image.src = 'data/' + place.photo.file;
+      image.alt = place.name;
+      const source = document.createElement('a');
+      source.href = place.photo.source;
+      source.textContent = place.photo.author;
+      const license = document.createElement('a');
+      license.href = place.photo.licenseUrl;
+      license.textContent = place.photo.license;
+      credit.append(source, ' · ', license);
+    }
+    const filters = element('detail-themes');
+    const details = element('detail-excerpt');
+    const topics = place.topics ?? [];
+    filters.hidden = locked || topics.length === 0;
+    details.hidden = locked;
+    filters.replaceChildren();
+    details.replaceChildren();
+    if (locked) return;
+    if (!topics.length) { details.textContent = '„' + place.excerpt + '“'; return; }
+    for (const name of ['', ...topics.map(topic => topic.name)]) {
+      filters.append(choice(name || 'Alle', selectedTopic === name, () => {
+        selectedTopic = name;
+        renderSpotContent(place, false);
+        [...filters.children].find(button => button.getAttribute('aria-pressed') === 'true')?.focus();
+      }));
+    }
+    for (const topic of topics.filter(topic => !selectedTopic || topic.name === selectedTopic)) {
+      const section = document.createElement('section');
+      const heading = document.createElement('h3');
+      heading.textContent = topic.name;
+      const text = document.createElement('p');
+      text.textContent = topic.text;
+      const source = document.createElement('a');
+      source.textContent = 'Quelle';
+      source.href = topic.source;
+      section.append(heading, text, source);
+      details.append(section);
+    }
   }
 
   function updateVisitButton() {
@@ -109,12 +169,16 @@ async function initialize() {
       if (map) {
         let marker = markers.get(place.id);
         if (!marker) {
-          marker = L.marker([place.lat, place.lon], { icon: markerIcon(visited, locked), title: place.name }).addTo(map);
+          marker = L.marker([place.lat, place.lon], { icon: markerIcon(visited, locked), title: place.name });
           marker.on('click', () => openPlace(place)).bindTooltip(place.name, { direction: 'top', offset: [0, -13] });
           markers.set(place.id, marker);
         } else marker.setIcon(markerIcon(visited, locked));
-        marker.getElement().setAttribute('aria-label', place.name + ', ' + description.toLocaleLowerCase('de'));
+        const showMarker = !selectedCategory || place.category === selectedCategory;
+        if (showMarker && !map.hasLayer(marker)) marker.addTo(map);
+        if (!showMarker && map.hasLayer(marker)) marker.remove();
+        marker.getElement()?.setAttribute('aria-label', place.name + ', ' + description.toLocaleLowerCase('de'));
       }
+      if (locked || (selectedCategory && place.category !== selectedCategory)) return null;
       const row = document.createElement('button');
       row.type = 'button';
       row.className = 'place-row';
@@ -131,7 +195,32 @@ async function initialize() {
       return row;
     });
 
-    element('places').replaceChildren(...rows);
+    const discoveries = rows.filter(Boolean);
+    const list = element('places');
+    list.replaceChildren(...discoveries);
+    if (!discoveries.length) {
+      const empty = document.createElement('p');
+      empty.textContent = 'Neue Entdeckungen erscheinen nach deiner Ankunft hier.';
+      list.append(empty);
+    }
+    const badges = element('visit-badges');
+    badges.replaceChildren();
+    for (const category of categories) {
+      const inCategory = places.filter(place => place.category === category);
+      const earns = inCategory.filter(place => visits.has(place.id)).length;
+      const tile = document.createElement('div');
+      tile.className = 'visit-badge' + (earns ? ' earned' : '');
+      const title = document.createElement('strong');
+      title.textContent = category;
+      const progress = document.createElement('small');
+      const tiers = [1, 2, 5].filter(threshold => threshold <= inCategory.length);
+      const tier = tiers.filter(threshold => earns >= threshold).length;
+      const next = tiers.find(threshold => earns < threshold);
+      progress.textContent = (tier ? '★ ' + tier + ' · ' : '') +
+        (next ? earns + ' / ' + next + ' für die nächste Stufe' : earns + ' besucht · alle Stufen');
+      tile.append(title, progress);
+      badges.append(tile);
+    }
   }
 
   function setPosition(point) {
@@ -144,6 +233,15 @@ async function initialize() {
     } else if (liveMarker) liveMarker.setLatLng(point);
     else liveMarker = L.circleMarker(point, { radius: 7, color: '#235dbb', fillOpacity: 1 })
       .addTo(map).bindTooltip('Dein Standort');
+  }
+
+  for (const category of ['', ...categories]) {
+    const chip = choice(category || 'Alle', !category, () => {
+      selectedCategory = category;
+      for (const item of element('map-categories').children) item.setAttribute('aria-pressed', String(item === chip));
+      refreshPlaces();
+    });
+    element('map-categories').append(chip);
   }
 
   openMap = () => {
@@ -208,7 +306,10 @@ async function initialize() {
           : accuracy > config.maximumAccuracyMeters ? 'GPS ist noch zu ungenau.'
           : 'Ortserkennung aktiv.';
         const event = tour.sample({ lat, lon, accuracy, time: timestamp }, visits);
-        if (event) addNotice(walkNotices, event, 'Entdeckt · ');
+        if (event) {
+          navigator.vibrate?.([180, 90, 180]);
+          addNotice(walkNotices, event, 'Entdeckt · ');
+        }
       }, error => {
         if (error.code === 1) {
           locationBlocked = true;

@@ -90,3 +90,41 @@ dialog .close { position: absolute; top: .75rem; right: .75rem; }
 .eyebrow { font-size: .85rem; }
 blockquote { border-left: 3px solid #a9ba9d; margin: 1rem 0; padding: .45rem .8rem; line-height: 1.55; }
 .primary { background: var(--forest); color: white; }
+.steps-panel {
+  background: radial-gradient(ellipse at 108% -40%, #697f43 0, transparent 62%),
+    linear-gradient(155deg, #163d30, #102d26);
+  color: #f9f7ea;
+  border-color: #284f3d;
+  box-shadow: 0 12px 25px #16362922;
+}
+.steps-panel progress { background: #355a47; }
+.steps-panel progress::-webkit-progress-bar { background: #355a47; }
+.steps-panel progress::-webkit-progress-value { background: #f4c572; }
+.steps-panel progress::-moz-progress-bar { background: #f4c572; }
+.milestones { display: grid; grid-template-columns: repeat(auto-fit, minmax(75px, 1fr)); gap: .45rem; }
+.milestones li {
+  text-align: center; display: grid; gap: .15rem; min-width: 0; border-radius: .8rem;
+  color: #dce8d9; border: 1px solid #5d7967; padding: .5rem .15rem;
+}
+.milestones b { display: block; font-size: 1.36rem; filter: saturate(.55); }
+.milestones span { font-size: .73rem; font-weight: 700; }
+.milestones small { font-size: .73rem; }
+.milestones .earned { border-color: #f4c572; color: #211a11; background: #f4c572; }
+.milestones .earned b { filter: none; }
+.level-panel { padding: 1.15rem; border: 1px solid #e4d7b8; border-radius: 1rem; background: #fff0cc; }
+.level-panel p { margin: .45rem 0 0; }
+#level-next { font-size: .85rem; }
+.choice-group { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .45rem; }
+.choice-group button { min-height: 2.45rem; border-radius: 99px; font-size: .82rem; padding: .35rem .7rem; }
+.choice-group button[aria-pressed=true] { background: #1c503b; color: #fffdf6; border-color: #1c503b; }
+#visit-badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: .45rem; margin-top: .8rem; }
+.visit-badge { border: 1px solid var(--edge); border-radius: .65rem; padding: .55rem; background: #f4f4ec; }
+.visit-badge strong, .visit-badge small { display: block; }
+.visit-badge small { font-size: .75rem; }
+.visit-badge.earned { background: #e3eedb; border-color: #adc394; }
+#detail-photo { margin: .9rem 0; }
+#detail-photo img { display: block; width: 100%; max-height: 19rem; object-fit: cover; border-radius: .75rem; }
+#detail-photo figcaption { margin-top: .35rem; font-size: .75rem; }
+#detail-excerpt section { margin-block: .7rem; padding: .75rem; border-radius: .65rem; background: #edf2e8; }
+#detail-excerpt h3, #detail-excerpt p { margin: 0 0 .35rem; }
+#detail-excerpt a { font-size: .8rem; }

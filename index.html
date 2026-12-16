@@ -27,31 +27,46 @@
       <div class="steps-panel">
         <h2 id="steps-title">Schritte heute</h2>
         <p id="step-count" class="step-count">–</p>
-        <label for="step-progress" id="step-goal">Tagesziel · 10.000 Schritte</label>
-        <progress id="step-progress" max="10000" value="0" aria-labelledby="step-goal"></progress>
+        <label for="step-progress" id="step-goal">Tagesstufen · bis 20.000 Schritte</label>
+        <progress id="step-progress" max="20000" value="0" aria-labelledby="step-goal"></progress>
         <ul class="milestones" aria-label="Schrittabzeichen">
-          <li data-steps="3000">3.000</li><li data-steps="6000">6.000</li><li data-steps="10000">10.000</li>
+          <li data-steps="3000"><b>🌱</b><span>Auftakt</span><small>3.000</small></li>
+          <li data-steps="6000"><b>👟</b><span>Stadtläufer</span><small>6.000</small></li>
+          <li data-steps="10000"><b>🧭</b><span>Entdecker</span><small>10.000</small></li>
+          <li data-steps="15000"><b>⚡</b><span>Ausdauer</span><small>15.000</small></li>
+          <li data-steps="20000"><b>🏔️</b><span>Ultra</span><small>20.000</small></li>
         </ul>
         <p id="next-goal">Erstes Abzeichen bei 3.000 Schritten.</p>
         <button id="motion-permission" type="button" class="primary" hidden>Bewegungszugriff erlauben</button>
         <p class="step-source">Web-App · Health Connect ist in der Android-App verfügbar.</p>
         <p id="step-status" role="status">Die Browserzählung startet automatisch bei sichtbarer Seite.</p>
       </div>
+      <section class="level-panel" aria-labelledby="walk-level">
+        <h2 id="walk-level">Level 1</h2>
+        <p id="step-lifetime">0 Schritte insgesamt</p>
+        <progress id="level-progress" max="100000" value="0" aria-label="Fortschritt zum nächsten Level"></progress>
+        <p id="level-next">Noch 100.000 bis Level 2.</p>
+      </section>
+      <section class="walk-panel" aria-labelledby="collection-title">
+        <h2 id="collection-title">Besuchsabzeichen</h2>
+        <div id="visit-badges"></div>
+      </section>
       <section class="walk-panel" aria-labelledby="walk-title">
         <h2 id="walk-title">Striesen entdecken</h2>
-        <p>Auf der Karte siehst du die Ziele in Striesen und Gruna. Vor Ort schaltest du ihre Geschichten frei.</p>
+        <p>Auf der Karte siehst du die Ziele in Striesen, Gruna und Blasewitz. Vor Ort schaltest du ihre Geschichten frei.</p>
         <p id="walk-status" role="status"></p>
         <div id="walk-notices"></div>
       </section>
     </section>
-    <section id="karte" aria-label="Karte von Striesen" hidden>
+    <section id="karte" aria-label="Karte von Striesen, Gruna und Blasewitz" hidden>
+      <div id="map-categories" class="choice-group" aria-label="Ortskategorien"></div>
       <div id="map-panel" class="map-panel">
-        <div id="map" aria-label="Interaktive Karte mit Zielen in Striesen und Gruna"></div>
-        <button id="overview" class="map-overview" type="button" disabled>Ganz Striesen</button>
+        <div id="map" aria-label="Interaktive Karte mit Zielen in Striesen, Gruna und Blasewitz"></div>
+        <button id="overview" class="map-overview" type="button" disabled>Alle Stadtteile</button>
         <p id="map-status" role="status" hidden></p>
       </div>
       <section class="places-panel" aria-labelledby="places-title">
-        <h2 id="places-title">Ziele zu Fuß</h2>
+        <h2 id="places-title">Entdeckte Orte</h2>
         <div id="places"><p>Ziele werden geladen …</p></div>
       </section>
       <section id="review-tools" hidden aria-label="Datenprüfung">
@@ -87,7 +102,9 @@
     <p id="detail-meeting"></p>
     <p id="detail-distance" hidden></p>
     <p id="detail-locked" hidden>Die Geschichte wird freigeschaltet, wenn du in der Nähe des Ziels bist.</p>
-    <blockquote id="detail-excerpt"></blockquote>
+    <figure id="detail-photo" hidden><img alt=""><figcaption></figcaption></figure>
+    <div id="detail-themes" class="choice-group" aria-label="Themen" hidden></div>
+    <div id="detail-excerpt"></div>
     <p id="detail-sources"><a id="detail-source" target="_blank" rel="noopener noreferrer">Wikipedia-Artikel</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a></p>
     <button id="mark-visited" class="primary" type="button">Besucht</button>
   </dialog>

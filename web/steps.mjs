@@ -1,4 +1,5 @@
-export const stepTargets = [3000, 6000, 10000];
+export const stepTargets = [3000, 6000, 10000, 15000, 20000];
+const levelSize = 100000;
 const stepKey = 'striesen-zu-fuss:steps:v1';
 const number = new Intl.NumberFormat('de-DE');
 
@@ -6,19 +7,23 @@ function localDay(now) {
   return [now.getFullYear(), now.getMonth() + 1, now.getDate()].join('-');
 }
 
-export function readSteps(storage, now = new Date()) {
-  const day = localDay(now);
+export function readStepDays(storage) {
   try {
     const value = JSON.parse(storage.getItem(stepKey));
-    if (value?.day === day && Number.isSafeInteger(value.total) && value.total >= 0) return value.total;
+    const days = value?.days ?? (value?.day ? { [value.day]: value.total } : {});
+    return Object.fromEntries(Object.entries(days).filter(([day, total]) =>
+      /^\d{4}-\d{1,2}-\d{1,2}$/.test(day) && Number.isSafeInteger(total) && total >= 0));
   } catch {
-    // Storage can be disabled or cleared.
+    return {};
   }
-  return null;
+}
+
+export function readSteps(storage, now = new Date()) {
+  return readStepDays(storage)[localDay(now)] ?? null;
 }
 
 function recordSteps(storage, total, now = new Date()) {
-  storage.setItem(stepKey, JSON.stringify({ day: localDay(now), total }));
+  storage.setItem(stepKey, JSON.stringify({ days: { ...readStepDays(storage), [localDay(now)]: total } }));
 }
 
 export function stepDetector() {
@@ -78,16 +83,28 @@ export function mountSteps(element) {
     syncDay();
     count.textContent = total === null ? '–' : number.format(total);
     progress.value = total ?? 0;
+    let days = {};
+    if (hasStorage) {
+      try { days = readStepDays(localStorage); }
+      catch { hasStorage = false; }
+    }
+    const lifetime = Object.entries(days).reduce((sum, [key, steps]) => sum + (key === day ? 0 : steps), total ?? 0);
+    const level = Math.floor(lifetime / levelSize) + 1;
+    const intoLevel = lifetime % levelSize;
+    element('walk-level').textContent = 'Level ' + number.format(level);
+    element('step-lifetime').textContent = number.format(lifetime) + ' Schritte insgesamt';
+    element('level-progress').value = intoLevel;
+    element('level-next').textContent = 'Noch ' + number.format(levelSize - intoLevel) + ' bis Level ' + number.format(level + 1) + '.';
+
     const nextTarget = stepTargets.find(target => (total ?? 0) < target);
-    next.textContent = !nextTarget ? 'Tagesziel erreicht.' : total === null
+    next.textContent = !nextTarget ? 'Alle Tagesabzeichen erreicht.' : total === null
       ? 'Erstes Abzeichen bei 3.000 Schritten.'
       : 'Noch ' + number.format(nextTarget - total) + ' bis zum nächsten Abzeichen.';
     for (const badge of document.querySelectorAll('[data-steps]')) {
       const threshold = Number(badge.dataset.steps);
       const reached = total !== null && total >= threshold;
       badge.classList.toggle('earned', reached);
-      badge.textContent = (reached ? '✓ ' : '') + number.format(threshold);
-      badge.setAttribute('aria-label', number.format(threshold) + ' Schritte' + (reached ? ', erreicht' : ''));
+      badge.setAttribute('aria-label', badge.querySelector('span').textContent + ', ' + number.format(threshold) + ' Schritte' + (reached ? ', erreicht' : ''));
     }
   }
 

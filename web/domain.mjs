@@ -53,7 +53,7 @@ export function createTour(places, boundaries, config, onDiscover = () => {}) {
         .filter(({ distance }) => distance <= config.radiusMeters)
         .sort((a, b) => a.distance - b.distance || a.place.id - b.place.id) : [];
       const nextSeen = new Map();
-      for (const { place } of nearby) {
+      for (const { place } of nearby.slice(0, 1)) {
         if (revealed.has(place.id)) continue;
         const count = (seen.get(place.id) ?? 0) + 1;
         if (count < config.requiredFixes) nextSeen.set(place.id, count);
@@ -63,7 +63,8 @@ export function createTour(places, boundaries, config, onDiscover = () => {}) {
         }
       }
       seen = nextSeen;
-      const nearest = nearby.find(({ place }) => !visited.has(place.id) && !notified.has(place.id))?.place;
+      const closest = nearby[0]?.place;
+      const nearest = closest && !visited.has(closest.id) && !notified.has(closest.id) ? closest : undefined;
       if (!nearest) {
         previousId = undefined;
         consecutive = 0;

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "textLicense": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
   "places": [
     {
@@ -19,7 +19,31 @@
       "excerpt": "Die katholische Herz-Jesu-Kirche in Dresden wurde vom Architekten August Menken entworfen und 1905 eingeweiht.",
       "meeting": "Krenkelstraße, auf dem Gehweg vor dem seitlichen Kirchentor.",
       "meetingSource": "https://www.openstreetmap.org/way/252851054",
-      "source": "https://de.wikipedia.org/?curid=1351710"
+      "source": "https://de.wikipedia.org/?curid=1351710",
+      "photo": {
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "license": "CC BY-SA 3.0",
+        "file": "photos/1351710.jpg",
+        "author": "Paulae",
+        "source": "https://commons.wikimedia.org/wiki/File:Herz-Jesu-Kirche_Dresden.JPG"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Die Kirche wurde 1905 geweiht. Veronica Fischers Spende ermöglichte den Bau.",
+          "source": "https://de.wikipedia.org/?curid=1351710"
+        },
+        {
+          "name": "Architektur",
+          "text": "August Menken entwarf den Bau im neugotischen Stil.",
+          "source": "https://de.wikipedia.org/?curid=1351710"
+        },
+        {
+          "name": "Kunst",
+          "text": "An Portalen und Kapitellen finden sich Tiere und Pflanzen. Die späteren Kirchenfenster entwarf Bruno Seener.",
+          "source": "https://de.wikipedia.org/?curid=1351710"
+        }
+      ]
     },
     {
       "id": 4566470,
@@ -38,7 +62,31 @@
       "meeting": "Nordgehweg der Schandauer Straße gegenüber dem Ernemann-Bau. Nur von außen ansehen. Bei Sperrung weitergehen.",
       "meetingSource": "https://www.openstreetmap.org/way/387587210",
       "accessSource": "https://tsd.de/bau-ausblick",
-      "source": "https://de.wikipedia.org/?curid=4566470"
+      "source": "https://de.wikipedia.org/?curid=4566470",
+      "photo": {
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "license": "CC BY-SA 3.0",
+        "file": "photos/4566470.jpg",
+        "author": "Adornix",
+        "source": "https://commons.wikimedia.org/wiki/File:ErnemannWerke2010.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "In Striesen wurden bis 1992 Fotoapparate hergestellt. Der Ernemann-Turm wurde 1923 fertig.",
+          "source": "https://de.wikipedia.org/?curid=4566470"
+        },
+        {
+          "name": "Architektur",
+          "text": "Emil Högg und Richard Müller entwarfen den Industriebau. Sein Turm ist rund 48 Meter hoch.",
+          "source": "https://de.wikipedia.org/?curid=4566470"
+        },
+        {
+          "name": "Kunst",
+          "text": "Am älteren Backsteinbau sitzt das Mosaik der Lichtgöttin. Hans Unger entwarf das frühere Firmenzeichen.",
+          "source": "https://de.wikipedia.org/?curid=4566470"
+        }
+      ]
     },
     {
       "id": 4578232,
@@ -56,7 +104,31 @@
       "excerpt": "Der Sakralbau verbindet romanische und gotische Motive mit denen des Jugendstils.",
       "meeting": "Nordgehweg der Schandauer Straße auf Höhe der Kirche.",
       "meetingSource": "https://www.openstreetmap.org/way/387587210",
-      "source": "https://de.wikipedia.org/?curid=4578232"
+      "source": "https://de.wikipedia.org/?curid=4578232",
+      "photo": {
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "license": "CC BY-SA 3.0",
+        "file": "photos/4578232.jpg",
+        "author": "adornix",
+        "source": "https://commons.wikimedia.org/wiki/File:Vers%C3%B6hnungskircheStriesen.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Die Kirche entstand von 1905 bis 1909 nach Plänen von Gustav Rumpel und Arthur Krutzsch.",
+          "source": "https://de.wikipedia.org/?curid=4578232"
+        },
+        {
+          "name": "Architektur",
+          "text": "Kirche und Gemeindehaus gehören zu einem Ensemble. Jugendstil trifft hier auf romanische und gotische Formen.",
+          "source": "https://de.wikipedia.org/?curid=4578232"
+        },
+        {
+          "name": "Kunst",
+          "text": "Georg Wrba schuf die Figur des Guten Hirten am Altar. Otto Gussmann leitete die Ausgestaltung.",
+          "source": "https://de.wikipedia.org/?curid=4578232"
+        }
+      ]
     },
     {
       "id": 7504121,
@@ -75,7 +147,31 @@
       "meeting": "Westlicher Gehweg am Ende der Gottleubaer Straße, vor der Zufahrt zu Friedhof und Gärtnerei.",
       "meetingSource": "https://www.openstreetmap.org/way/1037969554",
       "accessSource": "https://striesener-friedhof-dresden.de/kontakt/",
-      "source": "https://de.wikipedia.org/?curid=7504121"
+      "source": "https://de.wikipedia.org/?curid=7504121",
+      "photo": {
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "license": "CC BY-SA 3.0",
+        "file": "photos/7504121.jpg",
+        "author": "adornix",
+        "source": "https://commons.wikimedia.org/wiki/File:Friedhof_Striesen_Tor_au%C3%9Fen.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Der Friedhof wurde im Juli 1883 eingeweiht. Er lag damals am Rand der wachsenden Vorstadt.",
+          "source": "https://de.wikipedia.org/?curid=7504121"
+        },
+        {
+          "name": "Architektur",
+          "text": "Gotthilf Ludwig Möckel plante die Anlage. Die Friedhofskapelle besteht aus Sandstein und ist neuromanisch gestaltet.",
+          "source": "https://de.wikipedia.org/?curid=7504121"
+        },
+        {
+          "name": "Kunst",
+          "text": "Das Relief über dem Kapellenportal zeigt die Beweinung Christi.",
+          "source": "https://de.wikipedia.org/?curid=7504121"
+        }
+      ]
     },
     {
       "id": 4608087,
@@ -93,7 +189,241 @@
       "excerpt": "Die Gartenheimsiedlung wurde in den Jahren 1920 bis 1926 um die Gartenheimallee durch den Bauverein Gartenheim errichtet.",
       "meeting": "Öffentlicher Fußweg an der Gartenheimallee.",
       "meetingSource": "https://www.openstreetmap.org/way/30697312",
-      "source": "https://de.wikipedia.org/?curid=4608087"
+      "source": "https://de.wikipedia.org/?curid=4608087",
+      "photo": {
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "license": "CC BY-SA 3.0",
+        "file": "photos/4608087.jpg",
+        "author": "Paulae",
+        "source": "https://commons.wikimedia.org/wiki/File:Hausfrauenbrunnen_Gartenheimsiedlung_Gruna.JPG"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Der Bauverein Gartenheim errichtete die Siedlung von 1920 bis 1926 um die Gartenheimallee.",
+          "source": "https://de.wikipedia.org/?curid=4608087"
+        },
+        {
+          "name": "Architektur",
+          "text": "Paul Beck entwarf die Häuser. An den Eingängen am Grüngürtel finden sich geometrische Verzierungen.",
+          "source": "https://de.wikipedia.org/?curid=4608087"
+        },
+        {
+          "name": "Kunst",
+          "text": "Der Hausfrauenbrunnen ist eines der gestalterischen Details im öffentlichen Raum der Siedlung.",
+          "source": "https://de.wikipedia.org/?curid=4608087"
+        }
+      ]
+    },
+    {
+      "id": 8504447,
+      "revision": 261367995,
+      "title": "Hermann-Seidel-Park",
+      "name": "Hermann-Seidel-Park",
+      "articleCoordinates": {
+        "lat": 51.0466,
+        "lon": 13.7981
+      },
+      "lat": 51.046664,
+      "lon": 13.7981009,
+      "district": "52",
+      "category": "Park",
+      "excerpt": "Hermann Seidel prägte das Gelände durch seine Rhododendronzucht.",
+      "meeting": "Öffentlicher Parkweg in der Nähe der Ermelstraße.",
+      "meetingSource": "https://www.openstreetmap.org/way/23574626",
+      "source": "https://de.wikipedia.org/?curid=8504447",
+      "photo": {
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "license": "CC BY-SA 3.0",
+        "file": "photos/8504447.jpg",
+        "author": "adornix",
+        "source": "https://commons.wikimedia.org/wiki/File:Seidelpark_Eingang_Ermelstra%C3%9Fe_s%C3%BCd.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Das Gelände geht auf die Gärtnerei des Rhododendronzüchters Hermann Seidel zurück.",
+          "source": "https://de.wikipedia.org/?curid=8504447"
+        },
+        {
+          "name": "Architektur",
+          "text": "Die Parkwege erschließen heute das frühere Gärtnereigelände zwischen den Wohnstraßen.",
+          "source": "https://de.wikipedia.org/?curid=8504447"
+        },
+        {
+          "name": "Kunst",
+          "text": "Der Märchenbrunnen ist ein historisches Schmuckstück des Parks.",
+          "source": "https://de.wikipedia.org/wiki/Hermann-Seidel-Park"
+        }
+      ]
+    },
+    {
+      "id": 4755367,
+      "revision": 264755235,
+      "title": "Thomaskirche (Dresden)",
+      "name": "Thomaskirche Gruna",
+      "articleCoordinates": {
+        "lat": 51.03423611,
+        "lon": 13.7819
+      },
+      "lat": 51.0341635,
+      "lon": 13.7820709,
+      "district": "57",
+      "category": "Kirche",
+      "excerpt": "Im Januar 1908 wurde die Thomaskirchgemeinde selbstständig.",
+      "meeting": "Öffentlicher Fußweg an der Thomaskirche nahe der Bodenbacher Straße.",
+      "meetingSource": "https://www.openstreetmap.org/way/150090414",
+      "source": "https://de.wikipedia.org/?curid=4755367",
+      "photo": {
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "license": "CC BY-SA 3.0",
+        "file": "photos/4755367.jpg",
+        "author": "Paulae",
+        "source": "https://commons.wikimedia.org/wiki/File:Thomaskirche_Dresden-Gruna.JPG"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Die Thomaskirchgemeinde wurde 1908 eigenständig. Die Kirche wurde bis 1932 erweitert.",
+          "source": "https://de.wikipedia.org/?curid=4755367"
+        },
+        {
+          "name": "Architektur",
+          "text": "Christian Gottfried Schramm entwarf den neuromanischen Ziegelbau mit Turm an der Südseite.",
+          "source": "https://de.wikipedia.org/?curid=4755367"
+        },
+        {
+          "name": "Kunst",
+          "text": "Den Altar von 1932 schuf der Dresdner Bildhauer Edmund Moeller.",
+          "source": "https://de.wikipedia.org/wiki/Liste_der_Kulturdenkmale_in_Gruna_(Dresden)"
+        }
+      ]
+    },
+    {
+      "id": 7886342,
+      "revision": 265682516,
+      "title": "Hans-Erlwein-Gymnasium Dresden",
+      "name": "Hans-Erlwein-Gymnasium",
+      "articleCoordinates": {
+        "lat": 51.03812,
+        "lon": 13.79391
+      },
+      "lat": 51.03824,
+      "lon": 13.79417,
+      "district": "53",
+      "category": "Stadtgeschichte",
+      "excerpt": "Das Gymnasium trägt seit 2004 den Namen des Stadtbaurats Hans Erlwein.",
+      "meeting": "Gehweg an der Eibenstocker Straße. Das Schulgebäude von außen ansehen.",
+      "meetingSource": "https://www.openstreetmap.org/way/5020655",
+      "source": "https://de.wikipedia.org/?curid=7886342",
+      "photo": {
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "license": "CC BY-SA 3.0",
+        "file": "photos/7886342.jpg",
+        "author": "adornix",
+        "source": "https://commons.wikimedia.org/wiki/File:Hans_Erlwein-Schule_01.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Das 1914 fertiggestellte Schulhaus heißt seit 2004 Hans-Erlwein-Gymnasium.",
+          "source": "https://de.wikipedia.org/?curid=7886342"
+        },
+        {
+          "name": "Architektur",
+          "text": "Der denkmalgeschützte Bau hat einen U-förmigen Grundriss und ein markantes Mansarddach.",
+          "source": "https://de.wikipedia.org/?curid=7886342"
+        },
+        {
+          "name": "Kunst",
+          "text": "Schmuckmedaillons mit Tier- und Pflanzenmotiven beleben die Fassade.",
+          "source": "https://dresden-gruna.de/wp-content/uploads/2025/06/2023-11-03-Brosch_Akazienhof_2023.pdf#page=10"
+        }
+      ]
+    },
+    {
+      "id": 2945756,
+      "revision": 267642356,
+      "title": "Waldpark Blasewitz",
+      "name": "Waldpark Blasewitz",
+      "articleCoordinates": {
+        "lat": 51.05583333,
+        "lon": 13.79288889
+      },
+      "lat": 51.05562,
+      "lon": 13.79249,
+      "district": "51",
+      "category": "Park",
+      "excerpt": "1869 entstand der Waldpark im damals eigenständigen Blasewitz.",
+      "meeting": "Östlicher Gehweg am Lothringer Weg beim Waldpark.",
+      "meetingSource": "https://www.openstreetmap.org/way/27113754",
+      "source": "https://de.wikipedia.org/?curid=2945756",
+      "photo": {
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "license": "CC BY-SA 4.0",
+        "file": "photos/2945756.jpg",
+        "author": "Z thomas",
+        "source": "https://commons.wikimedia.org/wiki/File:Luftaufnahme_Dresden_2019-10-31_6_(cropped),_Waldpark_Blasewitz.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Arthur Willibald Königsheim setzte sich dafür ein, Teile des Blasewitzer Waldes zu erhalten. Der Waldpark entstand 1869.",
+          "source": "https://de.wikipedia.org/?curid=2945756"
+        },
+        {
+          "name": "Architektur",
+          "text": "Der Park war Teil der Planung für das umgebende Villenviertel. Die Wege führen durch den erhaltenen Baumbestand.",
+          "source": "https://de.wikipedia.org/?curid=2945756"
+        },
+        {
+          "name": "Kunst",
+          "text": "Am Vogesenweg steht der 1888 aufgestellte Gedenkstein für Königsheim nach einem Entwurf von Adolf Rehm.",
+          "source": "https://de.wikipedia.org/?curid=2945756"
+        }
+      ]
+    },
+    {
+      "id": 1539184,
+      "revision": 265326800,
+      "title": "Schillerplatz (Dresden)",
+      "name": "Schillerplatz",
+      "articleCoordinates": {
+        "lat": 51.05211389,
+        "lon": 13.80690278
+      },
+      "lat": 51.0521739,
+      "lon": 13.8069856,
+      "district": "51",
+      "category": "Stadtgeschichte",
+      "excerpt": "Der Schillerplatz blieb bis 1921 das Zentrum des selbstständigen Vororts Blasewitz.",
+      "meeting": "Öffentlicher Gehweg am Schillerplatz bei der Auffahrt zur Loschwitzer Brücke.",
+      "meetingSource": "https://www.openstreetmap.org/way/351186213",
+      "source": "https://de.wikipedia.org/?curid=1539184",
+      "photo": {
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "license": "CC BY-SA 3.0",
+        "file": "photos/1539184.jpg",
+        "author": "Christian Liebscher ( Platte )",
+        "source": "https://commons.wikimedia.org/wiki/File:Clp_20080805_Blasewitz_Schillerplatz.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Bis zur Eingemeindung 1921 war der Schillerplatz das Zentrum von Blasewitz.",
+          "source": "https://de.wikipedia.org/?curid=1539184"
+        },
+        {
+          "name": "Architektur",
+          "text": "Die Auffahrt zum Blauen Wunder prägt den Platz. Die Schillergalerie wurde im Dezember 2000 eröffnet.",
+          "source": "https://de.wikipedia.org/?curid=1539184"
+        },
+        {
+          "name": "Kunst",
+          "text": "Johanne Justine Renner, die im heutigen Schillergarten arbeitete, taucht in Schillers Wallensteins Lager auf.",
+          "source": "https://de.wikipedia.org/?curid=1539184"
+        }
+      ]
     }
   ]
 }
