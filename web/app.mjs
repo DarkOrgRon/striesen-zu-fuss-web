@@ -225,6 +225,7 @@ async function initialize() {
 
   function setPosition(point) {
     lastFix = point;
+    element('map-locate').disabled = !point;
     if (dialog.open) updateDistance();
     if (!map) return;
     if (!point) {
@@ -246,7 +247,8 @@ async function initialize() {
 
   openMap = () => {
     if (map) { map.invalidateSize(); return; }
-    map = L.map('map', { scrollWheelZoom: false, zoomSnap: 0.25, minZoom: 12, maxZoom: tiles.maxZoom });
+    map = L.map('map', { zoomControl: false, scrollWheelZoom: false, zoomSnap: 0.25, minZoom: 12, maxZoom: tiles.maxZoom });
+    L.control.zoom({ zoomInTitle: 'Karte vergrößern', zoomOutTitle: 'Karte verkleinern' }).addTo(map);
     const imagery = L.tileLayer(tiles.url, tiles);
     imagery.on('tileerror', () => setMapMessage('Hintergrundkarte teilweise nicht erreichbar. Deine entdeckten Orte bleiben verfügbar.'));
     imagery.on('loading', () => setMapMessage(''));
@@ -258,6 +260,7 @@ async function initialize() {
     overview();
     element('overview').disabled = false;
     element('overview').onclick = overview;
+    element('map-locate').onclick = () => { if (lastFix) map.setView(lastFix, 17); };
     refreshPlaces();
     setPosition(lastFix);
   };

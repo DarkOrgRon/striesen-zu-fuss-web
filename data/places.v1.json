@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-16",
+  "checked": "2026-12-17",
   "textLicense": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
   "places": [
     {
@@ -422,6 +422,258 @@
           "name": "Kunst",
           "text": "Johanne Justine Renner, die im heutigen Schillergarten arbeitete, taucht in Schillers Wallensteins Lager auf.",
           "source": "https://de.wikipedia.org/?curid=1539184"
+        }
+      ]
+    },
+    {
+      "id": 4919025,
+      "revision": 264998529,
+      "title": "Erlöserkirche (Dresden)",
+      "name": "Ort der Erlöserkirche",
+      "articleCoordinates": {
+        "lat": 51.051022,
+        "lon": 13.781943
+      },
+      "lat": 51.051228,
+      "lon": 13.782198,
+      "district": "54",
+      "category": "Kirche",
+      "excerpt": "Die Kirche der böhmischen Exulantengemeinde wurde im Februar 1945 schwer beschädigt. 1961 wurde die Ruine abgetragen.",
+      "meeting": "Öffentlicher Gehweg an der Ecke Paul-Gerhardt-Straße und Wittenberger Straße.",
+      "meetingSource": "https://www.openstreetmap.org/way/632241877",
+      "source": "https://de.wikipedia.org/?curid=4919025",
+      "photo": {
+        "author": "Unknown author Unknown author",
+        "source": "https://commons.wikimedia.org/wiki/File:Dresden_Erl%C3%B6serkirche_Aufnahme_um_1880.jpg",
+        "file": "photos/4919025.jpg",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Dresden_Erl%C3%B6serkirche_Aufnahme_um_1880.jpg"
+      },
+      "topics": [
+        {
+          "text": "Die Kirche der böhmischen Exulantengemeinde wurde im Februar 1945 schwer beschädigt. 1961 wurde die Ruine abgetragen.",
+          "source": "https://de.wikipedia.org/?curid=4919025",
+          "name": "Geschichte"
+        },
+        {
+          "text": "Gotthilf Ludwig Möckel entwarf den neugotischen Bau, der zwischen 1878 und 1880 entstand.",
+          "source": "https://de.wikipedia.org/?curid=4919025",
+          "name": "Architektur"
+        },
+        {
+          "text": "Im Kirchensiegel der späteren Erlöser-Andreas-Gemeinde verbinden sich der Kelch auf der Bibel und das Andreaskreuz.",
+          "source": "https://de.wikipedia.org/?curid=4919025",
+          "name": "Kunst"
+        }
+      ]
+    },
+    {
+      "id": 13852615,
+      "revision": 266880978,
+      "title": "Eibenstocker Straße",
+      "name": "Eibenstocker Straße am Hepkeplatz",
+      "articleCoordinates": {
+        "lat": 51.03657,
+        "lon": 13.79835
+      },
+      "lat": 51.039275,
+      "lon": 13.78852,
+      "district": "53",
+      "category": "Stadtgeschichte",
+      "excerpt": "Die Eibenstocker Straße erhielt 1913 ihren Namen. Sie beginnt am Hepkeplatz.",
+      "meeting": "Nördlicher Gehweg am Beginn der Eibenstocker Straße am Hepkeplatz.",
+      "meetingSource": "https://www.openstreetmap.org/way/202589104",
+      "source": "https://de.wikipedia.org/?curid=13852615",
+      "photo": {
+        "author": "Bybbisch94",
+        "source": "https://commons.wikimedia.org/wiki/File:20260317.Eibenstocker_Stra%C3%9Fe,_Dresden.-031.jpg",
+        "file": "photos/13852615.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "topics": [
+        {
+          "text": "Die Eibenstocker Straße erhielt 1913 ihren Namen. Sie beginnt am Hepkeplatz.",
+          "source": "https://www.stadtwikidd.de/wiki/Eibenstocker_Stra%C3%9Fe",
+          "name": "Geschichte"
+        },
+        {
+          "text": "Die Bebauung der Straße dokumentiert mehrere Bauphasen des Stadtteils, von den frühen Wohngebäuden bis zu späteren Wohnanlagen.",
+          "source": "https://www.stadtwikidd.de/wiki/Eibenstocker_Stra%C3%9Fe",
+          "name": "Architektur"
+        },
+        {
+          "text": "An den Wohnhäusern des Straßenabschnitts lassen sich unterschiedliche Fassadengliederungen entdecken.",
+          "source": "https://www.stadtwikidd.de/wiki/Eibenstocker_Stra%C3%9Fe",
+          "name": "Kunst"
+        }
+      ]
+    },
+    {
+      "id": 4607982,
+      "revision": 268979417,
+      "title": "GEWOBAG-Siedlung (Dresden)",
+      "name": "GEWOBAG-Siedlung am Falkensteinplatz",
+      "articleCoordinates": {
+        "lat": 51.036984,
+        "lon": 13.785756
+      },
+      "lat": 51.037029,
+      "lon": 13.78574,
+      "district": "57",
+      "category": "Stadtgeschichte",
+      "excerpt": "Die Wohnanlage entstand in den 1920er-Jahren. Sie sollte preiswerte Wohnungen bieten.",
+      "meeting": "Öffentlicher Gehweg auf der Nordseite des Falkensteinplatzes.",
+      "meetingSource": "https://www.openstreetmap.org/way/1527908157",
+      "source": "https://de.wikipedia.org/?curid=4607982",
+      "photo": {
+        "author": "Paulae",
+        "source": "https://commons.wikimedia.org/wiki/File:GEWOBAG-Siedlung.jpg",
+        "file": "photos/4607982.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "topics": [
+        {
+          "text": "Die Wohnanlage entstand in den 1920er-Jahren. Sie sollte preiswerte Wohnungen bieten.",
+          "source": "https://de.wikipedia.org/?curid=4607982",
+          "name": "Geschichte"
+        },
+        {
+          "text": "Erich Hempel entwarf sachlich gegliederte Häuser am Falkensteinplatz und den angrenzenden Straßen.",
+          "source": "https://de.wikipedia.org/?curid=4607982",
+          "name": "Architektur"
+        },
+        {
+          "text": "Dreiecksbalkone und gestufte Klinkerrahmen setzen Akzente an den Fassaden.",
+          "source": "https://de.wikipedia.org/?curid=4607982",
+          "name": "Kunst"
+        }
+      ]
+    },
+    {
+      "id": 1224292,
+      "revision": 271267833,
+      "title": "Gruna (Dresden)",
+      "name": "Rothermundtpark",
+      "articleCoordinates": {
+        "lat": 51.032,
+        "lon": 13.78733
+      },
+      "lat": 51.0320248,
+      "lon": 13.7873492,
+      "district": "57",
+      "category": "Park",
+      "excerpt": "Der Park entstand aus dem Garten des Kaufmanns Julius Ludwig Rothermundt. Seit 1914 ist er öffentlich zugänglich.",
+      "meeting": "Öffentlicher Parkweg im Rothermundtpark, nahe der Rosenbergstraße.",
+      "meetingSource": "https://www.openstreetmap.org/way/26612220",
+      "source": "https://de.wikipedia.org/?curid=1224292",
+      "photo": {
+        "author": "Albrecht Voß",
+        "source": "https://commons.wikimedia.org/wiki/File:Dresden,_Spielplatz_Rothermundpark,_17.6.2.40-090207.jpg",
+        "file": "photos/1224292.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "topics": [
+        {
+          "text": "Der Park entstand aus dem Garten des Kaufmanns Julius Ludwig Rothermundt. Seit 1914 ist er öffentlich zugänglich.",
+          "source": "https://www.stadtwikidd.de/wiki/Rothermundtpark",
+          "name": "Geschichte"
+        },
+        {
+          "text": "Das frühere Landhaus wurde im Krieg zerstört. Der Park blieb Teil des historischen Dorfkerns Gruna.",
+          "source": "https://www.stadtwikidd.de/wiki/Rothermundtpark",
+          "name": "Architektur"
+        },
+        {
+          "text": "Im Park erinnert ein Denkmal an Grunaer Opfer des Ersten Weltkriegs.",
+          "source": "https://www.stadtwikidd.de/wiki/Rothermundtpark",
+          "name": "Kunst"
+        }
+      ]
+    },
+    {
+      "id": 4683231,
+      "revision": 271184335,
+      "title": "Villa Ilgen",
+      "name": "Villa Ilgen",
+      "articleCoordinates": {
+        "lat": 51.053166,
+        "lon": 13.799606
+      },
+      "lat": 51.052955,
+      "lon": 13.79951,
+      "district": "51",
+      "category": "Stadtgeschichte",
+      "excerpt": "Die Villa entstand um 1890. Der Apotheker und Unternehmer Hermann Ilgen gab ihr ihren heutigen Namen.",
+      "meeting": "Gehweg an der Loschwitzer Straße 37. Die Villa von außen ansehen.",
+      "meetingSource": "https://www.openstreetmap.org/way/1297719646",
+      "source": "https://de.wikipedia.org/?curid=4683231",
+      "photo": {
+        "author": "Paulae",
+        "source": "https://commons.wikimedia.org/wiki/File:Villa_Ilgen_gesamt.jpg",
+        "file": "photos/4683231.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "topics": [
+        {
+          "text": "Die Villa entstand um 1890. Der Apotheker und Unternehmer Hermann Ilgen gab ihr ihren heutigen Namen.",
+          "source": "https://denkmalliste.denkmalpflege.sachsen.de/CardoMap/Denkmalliste_Report.aspx?HIDA_Nr=09212789",
+          "name": "Geschichte"
+        },
+        {
+          "text": "Der Eingang wird von einem Säulenportikus mit Giebel betont.",
+          "source": "https://denkmalliste.denkmalpflege.sachsen.de/CardoMap/Denkmalliste_Report.aspx?HIDA_Nr=09212789",
+          "name": "Architektur"
+        },
+        {
+          "text": "An der Fassade finden sich allegorische Darstellungen. Im Inneren ist neobarocker Stuck dokumentiert.",
+          "source": "https://denkmalliste.denkmalpflege.sachsen.de/CardoMap/Denkmalliste_Report.aspx?HIDA_Nr=09212789",
+          "name": "Kunst"
+        }
+      ]
+    },
+    {
+      "id": 5281697,
+      "revision": 269764954,
+      "title": "Heilig-Geist-Kirche (Dresden)",
+      "name": "Heilig-Geist-Kirche Blasewitz",
+      "articleCoordinates": {
+        "lat": 51.048544,
+        "lon": 13.806918
+      },
+      "lat": 51.0487839,
+      "lon": 13.8069169,
+      "district": "51",
+      "category": "Kirche",
+      "excerpt": "Die Blasewitzer Kirche wurde 1893 geweiht.",
+      "meeting": "Öffentlicher Gehweg an der Berggartenstraße nahe der Sebastian-Bach-Straße.",
+      "meetingSource": "https://www.openstreetmap.org/way/1566716334",
+      "source": "https://de.wikipedia.org/?curid=5281697",
+      "photo": {
+        "author": "Paulae",
+        "source": "https://commons.wikimedia.org/wiki/File:Heilig-Geist-Kirche_Blasewitz.jpg",
+        "file": "photos/5281697.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "topics": [
+        {
+          "text": "Die Blasewitzer Kirche wurde 1893 geweiht.",
+          "source": "https://www.kirchgemeinde-dresden-blasewitz.de/ueber-uns/kirchen/heilig-geist-kirche/",
+          "name": "Geschichte"
+        },
+        {
+          "text": "Karl Emil Scherz entwarf die Kirche im neugotischen Stil. Gurtbögen gliedern ihr Kreuzrippengewölbe.",
+          "source": "https://www.kirchgemeinde-dresden-blasewitz.de/ueber-uns/kirchen/heilig-geist-kirche/",
+          "name": "Architektur"
+        },
+        {
+          "text": "Hans Hartmann-MacLean schuf die 1928 eingeweihte Plastik Der verlorene Sohn.",
+          "source": "https://www.kirchgemeinde-dresden-blasewitz.de/ueber-uns/kirchen/heilig-geist-kirche/",
+          "name": "Kunst"
         }
       ]
     }

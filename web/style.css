@@ -68,7 +68,8 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 99px; }
 .notice { color: var(--green); margin: .3rem 0; }
 #map { height: min(62vh, 32rem); min-height: 18rem; background: #e4e9dc; }
 .map-panel { position: relative; overflow: hidden; }
-.map-overview { position: absolute; z-index: 500; top: .65rem; right: .65rem; box-shadow: 0 1px 5px #16362922; }
+.map-overview { position: absolute; z-index: 500; top: .65rem; right: .65rem; display: grid; gap: .3rem; }
+.map-overview button { box-shadow: 0 1px 5px #16362922; }
 #map-status { padding: .25rem .8rem; }
 .map-marker { display: grid; place-items: center; border: 2px solid white; box-shadow: 0 2px 6px #0005;
   border-radius: 50%; background: #a13e25; color: white; font: bold 1rem system-ui; }
