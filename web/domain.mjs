@@ -54,7 +54,32 @@ export function discoveryProgress(discoveries, today) {
   };
 }
 
-export function createTour(places, boundaries, config, onDiscover = () => {}) {
+export const packSize = 10;
+export const packPrice = 10;
+const discoveryCoins = 5;
+
+export function loadUnlockedPlaces(storage, key) {
+  const values = JSON.parse(storage.getItem(key) ?? '[]');
+  return new Set(Array.isArray(values) ? values.filter(id => Number.isSafeInteger(id) && id > 0) : []);
+}
+
+export function coinBalance(unlocked, discovered) {
+  const earned = [...unlocked].filter(id => discovered.has(id)).length * discoveryCoins;
+  return packPrice + earned - (unlocked.size / packSize) * packPrice;
+}
+
+export function lockedPlaces(places, unlocked, discovered) {
+  return places.filter(place => !unlocked.has(place.id) && !discovered.has(place.id));
+}
+
+export function nearestPack(places, unlocked, discovered, lat, lon) {
+  return lockedPlaces(places, unlocked, discovered)
+    .map(place => ({ id: place.id, distance: distanceInMeters(lat, lon, place.lat, place.lon) }))
+    .sort((a, b) => a.distance - b.distance || a.id - b.id)
+    .slice(0, packSize).map(place => place.id);
+}
+
+export function createTour(places, boundaries, config, onDiscover = () => {}, canDiscover = () => true) {
   const revealed = new Set();
   let seen = new Map();
   const notified = new Set();
@@ -75,6 +100,7 @@ export function createTour(places, boundaries, config, onDiscover = () => {}) {
       const eligible = Number.isFinite(accuracy) && accuracy > 0 &&
         accuracy <= config.maximumAccuracyMeters && districtAt(boundaries, lat, lon);
       const nearby = eligible ? places
+        .filter(place => canDiscover(place.id))
         .map(place => ({ place, distance: distanceInMeters(lat, lon, place.lat, place.lon) }))
         .filter(({ distance }) => distance <= config.radiusMeters)
         .sort((a, b) => a.distance - b.distance || a.place.id - b.place.id) : [];

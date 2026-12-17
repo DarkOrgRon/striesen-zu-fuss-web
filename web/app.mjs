@@ -1,10 +1,11 @@
 import { searchCenters, tiles } from './config.mjs';
-import { createTour, discoveryProgress, distanceInMeters, districtAt, loadDiscoveries, loadVisits, saveVisits, searchCandidates, simulationSamples } from './domain.mjs';
+import { coinBalance, lockedPlaces, loadUnlockedPlaces, nearestPack, packPrice, packSize, createTour, discoveryProgress, distanceInMeters, districtAt, loadDiscoveries, loadVisits, saveVisits, searchCandidates, simulationSamples } from './domain.mjs';
 import { localDay, mountSteps } from './steps.mjs';
 
 const element = id => document.getElementById(id);
 const review = new URLSearchParams(location.search).get('datenpruefung') === '1';
 const revealKey = 'striesen-zu-fuss:discovered:v1';
+const unlockKey = 'striesen-zu-fuss:unlocked:v1';
 const read = async file => {
   const response = await fetch('data/' + file);
   if (!response.ok) throw new Error(file);
@@ -23,6 +24,7 @@ function updateView() {
     if (page === section) element(tab).setAttribute('aria-current', 'page');
     else element(tab).removeAttribute('aria-current');
   }
+  element('unlock-panel').hidden = review || page === 'erfolge';
   if (page === 'karte') openMap();
 }
 window.addEventListener('hashchange', updateView);
@@ -38,6 +40,10 @@ async function initialize() {
   try { revealed = loadDiscoveries(localStorage, revealKey, visits); }
   catch { /* Keep saved visits visible even when discovery storage is unavailable. */ }
 
+  let unlocked = new Set();
+  try { unlocked = loadUnlockedPlaces(localStorage, unlockKey); } catch { /* Continue without unlock storage. */ }
+  let purchaseFix;
+  let buying = false;
   let map;
   let overview;
   let liveMarker;
@@ -178,6 +184,10 @@ async function initialize() {
 
   function refreshPlaces() {
     const rows = places.map(place => {
+      if (!review && !unlocked.has(place.id) && !revealed.has(place.id)) {
+        markers.get(place.id)?.remove();
+        return null;
+      }
       const visited = visits.has(place.id);
       const locked = !review && !revealed.has(place.id);
       const description = visited ? 'Besucht' : review ? 'Geprüft' : locked ? 'Ziel' : 'Entdeckt';
@@ -280,6 +290,73 @@ async function initialize() {
     setPosition(lastFix);
   };
 
+  const purchaseButton = element('unlock-nearby');
+  const purchaseStatus = element('unlock-status');
+  function renderUnlock() {
+    const balance = coinBalance(unlocked, revealed);
+    element('coin-balance').textContent = balance + (balance === 1 ? ' Coin' : ' Coins');
+    const enoughPlaces = lockedPlaces(places, unlocked, revealed).length >= packSize;
+    purchaseButton.disabled = buying || balance < packPrice || !enoughPlaces;
+    const hint = element('unlock-hint');
+    hint.textContent = !enoughPlaces ? 'Im Testgebiet sind weniger als 10 neue Ziele verfügbar.'
+      : balance < packPrice ? 'Entdecke freigeschaltete Ziele, um weitere Coins zu sammeln.' : '';
+    hint.hidden = !hint.textContent;
+  }
+
+  function purchasePack() {
+    const currentUnlocks = loadUnlockedPlaces(localStorage, unlockKey);
+    const currentDiscoveries = loadDiscoveries(localStorage, revealKey, loadVisits(localStorage));
+    for (const [id, day] of revealed) if (!currentDiscoveries.has(id)) currentDiscoveries.set(id, day);
+    if (coinBalance(currentUnlocks, currentDiscoveries) < packPrice) return;
+    if (lockedPlaces(places, currentUnlocks, currentDiscoveries).length < packSize) return;
+    const age = purchaseFix ? Date.now() - purchaseFix.time : Infinity;
+    if (age < 0 || age > config.maximumFixAgeMillis || !purchaseFix ||
+        !(purchaseFix.accuracy > 0 && purchaseFix.accuracy <= config.maximumAccuracyMeters)) {
+      purchaseStatus.textContent = locationBlocked ? 'Erlaube den genauen Standort im Browser.'
+        : 'Warte auf einen aktuellen, genauen Standort und versuche es erneut.';
+      return;
+    }
+    const { lat, lon } = purchaseFix;
+    if (!districtAt(boundaries, lat, lon)) {
+      purchaseStatus.textContent = 'Zum Freischalten musst du im Testgebiet sein.';
+      return;
+    }
+    const pack = nearestPack(places, currentUnlocks, currentDiscoveries, lat, lon);
+    const updated = new Set([...currentUnlocks, ...pack]);
+    localStorage.setItem(unlockKey, JSON.stringify([...updated]));
+    unlocked = updated;
+    revealed = currentDiscoveries;
+    selectedCategory = '';
+    for (const [index, chip] of [...element('map-categories').children].entries()) {
+      chip.setAttribute('aria-pressed', String(index === 0));
+    }
+    refreshPlaces();
+    renderDiscoveryProgress();
+    purchaseStatus.textContent = '10 Ziele in deiner Nähe freigeschaltet.';
+    if (location.hash !== '#karte') location.hash = 'karte';
+    else openMap();
+  }
+  purchaseButton.onclick = async () => {
+    if (buying) return;
+    buying = true;
+    purchaseButton.disabled = true;
+    try {
+      if (navigator.locks) await navigator.locks.request(unlockKey, purchasePack);
+      else purchasePack();
+    } catch { purchaseStatus.textContent = 'Die Freischaltung konnte nicht gespeichert werden.'; }
+    finally { buying = false; renderUnlock(); }
+  };
+  window.addEventListener('storage', event => {
+    if (![unlockKey, revealKey].includes(event.key)) return;
+    try {
+      unlocked = loadUnlockedPlaces(localStorage, unlockKey);
+      revealed = loadDiscoveries(localStorage, revealKey, loadVisits(localStorage));
+      refreshPlaces();
+      renderDiscoveryProgress();
+      renderUnlock();
+    } catch { /* The open app can continue with its current catalogue. */ }
+  });
+
   function renderDiscoveryProgress() {
     const today = localDay(new Date());
     const progress = discoveryProgress(revealed, today);
@@ -311,6 +388,7 @@ async function initialize() {
       revealed = stored;
     } catch { walkStatus.textContent = 'Ort entdeckt. Der Browser kann deinen Fund nicht dauerhaft speichern.'; }
     renderDiscoveryProgress();
+    renderUnlock();
     refreshPlaces();
     if (dialog.open && active?.id === place.id) openPlace(place);
   }
@@ -327,6 +405,7 @@ async function initialize() {
   function pauseDiscovery() {
     if (watch !== undefined) navigator.geolocation.clearWatch(watch);
     watch = undefined;
+    purchaseFix = undefined;
     setPosition(undefined);
   }
 
@@ -336,7 +415,7 @@ async function initialize() {
       walkStatus.textContent = 'Standort nicht verfügbar. Die Karte zeigt weiterhin alle Ziele.';
       return;
     }
-    tour ??= createTour(places, boundaries, config, unlock);
+    tour ??= createTour(places, boundaries, config, unlock, id => unlocked.has(id));
     walkStatus.textContent = 'Standort wird ermittelt …';
     try {
       watch = navigator.geolocation.watchPosition(({ coords, timestamp }) => {
@@ -344,6 +423,7 @@ async function initialize() {
         const age = Date.now() - timestamp;
         if (age < 0 || age > config.maximumFixAgeMillis) return;
         const { latitude: lat, longitude: lon, accuracy } = coords;
+        purchaseFix = { lat, lon, accuracy, time: timestamp };
         const inArea = districtAt(boundaries, lat, lon);
         setPosition([lat, lon]);
         walkStatus.textContent = !inArea ? 'Du bist außerhalb des Testgebiets.'
@@ -456,6 +536,7 @@ async function initialize() {
   }
   refreshPlaces();
   renderDiscoveryProgress();
+  renderUnlock();
   window.addEventListener('hashchange', renderDiscoveryProgress);
   window.addEventListener('pageshow', renderDiscoveryProgress);
   document.addEventListener('visibilitychange', () => {

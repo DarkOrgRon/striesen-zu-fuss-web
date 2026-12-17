@@ -24,6 +24,13 @@
       <a id="tab-achievements" href="#erfolge">Erfolge</a>
       <a id="tab-map" href="#karte">Karte</a>
     </nav>
+    <section id="unlock-panel" class="walk-panel" aria-labelledby="coin-balance" hidden>
+      <h2 id="coin-balance">10 Coins</h2>
+      <p>Schalte die 10 nächsten Ziele frei. Eine Erstentdeckung bringt 5 Coins.</p>
+      <button id="unlock-nearby" type="button" class="primary" disabled>10 Ziele für 10 Coins freischalten</button>
+      <p id="unlock-status" role="status"></p>
+      <p id="unlock-hint" hidden></p>
+    </section>
     <section id="heute" aria-labelledby="steps-title">
       <div class="steps-panel">
         <h2 id="steps-title">Schritte heute</h2>
@@ -50,7 +57,7 @@
       </section>
       <section class="walk-panel" aria-labelledby="walk-title">
         <h2 id="walk-title">Striesen entdecken</h2>
-        <p>Auf der Karte siehst du die Ziele in Striesen, Gruna und Blasewitz. Vor Ort schaltest du ihre Geschichten frei.</p>
+        <p>Die Karte zeigt deine freigeschalteten Ziele in Striesen, Gruna und Blasewitz. Ihre Geschichten öffnen sich vor Ort.</p>
         <p id="walk-status" role="status"></p>
         <div id="walk-notices"></div>
       </section>
