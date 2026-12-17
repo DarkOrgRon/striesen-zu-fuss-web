@@ -1,6 +1,6 @@
 import { searchCenters, tiles } from './config.mjs';
-import { createTour, distanceInMeters, districtAt, loadVisits, saveVisits, searchCandidates, simulationSamples } from './domain.mjs';
-import { mountSteps } from './steps.mjs';
+import { createTour, discoveryProgress, distanceInMeters, districtAt, loadDiscoveries, loadVisits, saveVisits, searchCandidates, simulationSamples } from './domain.mjs';
+import { localDay, mountSteps } from './steps.mjs';
 
 const element = id => document.getElementById(id);
 const review = new URLSearchParams(location.search).get('datenpruefung') === '1';
@@ -15,12 +15,15 @@ mountSteps(element);
 
 let openMap = () => {};
 function updateView() {
-  const showingMap = location.hash === '#karte' || (review && !location.hash);
-  element('heute').hidden = showingMap;
-  element('karte').hidden = !showingMap;
-  element(showingMap ? 'tab-map' : 'tab-today').setAttribute('aria-current', 'page');
-  element(showingMap ? 'tab-today' : 'tab-map').removeAttribute('aria-current');
-  if (showingMap) openMap();
+  const tabs = { heute: 'tab-today', erfolge: 'tab-achievements', karte: 'tab-map' };
+  const page = Object.hasOwn(tabs, location.hash.slice(1)) ? location.hash.slice(1)
+    : (review ? 'karte' : 'heute');
+  for (const [section, tab] of Object.entries(tabs)) {
+    element(section).hidden = page !== section;
+    if (page === section) element(tab).setAttribute('aria-current', 'page');
+    else element(tab).removeAttribute('aria-current');
+  }
+  if (page === 'karte') openMap();
 }
 window.addEventListener('hashchange', updateView);
 updateView();
@@ -30,13 +33,10 @@ async function initialize() {
     read('places.v1.json'), read('striesen.v1.geojson'), read('tour.v1.json'),
   ]);
   let visits = new Set();
-  const revealed = new Set();
   try { visits = loadVisits(localStorage); } catch { /* Continue without visit storage. */ }
-  for (const id of visits) revealed.add(id);
-  try {
-    const saved = JSON.parse(localStorage.getItem(revealKey) ?? '[]');
-    if (Array.isArray(saved)) for (const id of saved) if (Number.isSafeInteger(id)) revealed.add(id);
-  } catch { /* Keep saved visits visible even when discovery storage is unavailable. */ }
+  let revealed = new Map([...visits].map(id => [id, null]));
+  try { revealed = loadDiscoveries(localStorage, revealKey, visits); }
+  catch { /* Keep saved visits visible even when discovery storage is unavailable. */ }
 
   let map;
   let overview;
@@ -110,11 +110,26 @@ async function initialize() {
     const photo = element('detail-photo');
     const image = photo.querySelector('img');
     const credit = photo.querySelector('figcaption');
+    const status = element('detail-photo-status');
     photo.hidden = locked || !place.photo;
     credit.replaceChildren();
-    if (photo.hidden) image.removeAttribute('src');
-    else {
-      image.src = 'data/' + place.photo.file;
+    if (photo.hidden) {
+      status.hidden = true;
+      image.removeAttribute('src');
+    } else {
+      const src = 'data/' + place.photo.file;
+      if (image.getAttribute('src') !== src) {
+        image.hidden = true;
+        status.hidden = false;
+        status.textContent = 'Foto wird geladen …';
+        image.onload = () => { image.hidden = false; status.hidden = true; };
+        image.onerror = () => {
+          image.hidden = true;
+          status.textContent = 'Foto gerade nicht verfügbar.';
+          image.removeAttribute('src');
+        };
+        image.src = src;
+      }
       image.alt = place.name;
       const source = document.createElement('a');
       source.href = place.photo.source;
@@ -265,11 +280,37 @@ async function initialize() {
     setPosition(lastFix);
   };
 
+  function renderDiscoveryProgress() {
+    const today = localDay(new Date());
+    const progress = discoveryProgress(revealed, today);
+    element('today-discovery-progress').textContent = progress.today + ' von 10 neuen Orten heute';
+    element('today-discovery-meter').value = progress.today;
+    element('discovery-total').textContent = revealed.size + (revealed.size === 1 ? ' Ort' : ' Orte') +
+      ' insgesamt entdeckt · ' + (100 - progress.intoLevel) + ' bis zum nächsten Level';
+    element('discovery-level').textContent = 'Entdecker-Level ' + progress.level;
+    element('discovery-level-progress').value = progress.intoLevel;
+    element('discovery-days').textContent = progress.daysWithTen +
+      (progress.daysWithTen === 1 ? ' Tag' : ' Tage') + ' mit mindestens 10 neuen Orten';
+    const rows = places.filter(place => revealed.get(place.id) === today).map(place => {
+      const row = choice(place.name, false, () => openPlace(place));
+      row.removeAttribute('aria-pressed');
+      row.className = 'place-row';
+      return row;
+    });
+    element('today-discoveries').replaceChildren(...rows);
+  }
+
   function unlock(place) {
     if (revealed.has(place.id)) return;
-    revealed.add(place.id);
-    try { localStorage.setItem(revealKey, JSON.stringify([...revealed])); }
-    catch { walkStatus.textContent = 'Ort entdeckt. Der Browser kann deinen Fund nicht dauerhaft speichern.'; }
+    const today = localDay(new Date());
+    revealed.set(place.id, today);
+    try {
+      const stored = loadDiscoveries(localStorage, revealKey, visits);
+      for (const [id, day] of revealed) if (!stored.has(id)) stored.set(id, day);
+      localStorage.setItem(revealKey, JSON.stringify(Object.fromEntries(stored)));
+      revealed = stored;
+    } catch { walkStatus.textContent = 'Ort entdeckt. Der Browser kann deinen Fund nicht dauerhaft speichern.'; }
+    renderDiscoveryProgress();
     refreshPlaces();
     if (dialog.open && active?.id === place.id) openPlace(place);
   }
@@ -414,6 +455,20 @@ async function initialize() {
     };
   }
   refreshPlaces();
+  renderDiscoveryProgress();
+  window.addEventListener('hashchange', renderDiscoveryProgress);
+  window.addEventListener('pageshow', renderDiscoveryProgress);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) renderDiscoveryProgress();
+  });
+  let renderedDay = localDay(new Date());
+  setInterval(() => {
+    const day = localDay(new Date());
+    if (day !== renderedDay) {
+      renderedDay = day;
+      renderDiscoveryProgress();
+    }
+  }, 30000);
   updateView();
 }
 

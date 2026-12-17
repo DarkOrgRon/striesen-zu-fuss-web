@@ -21,6 +21,7 @@
   <main>
     <nav class="tabs" aria-label="Ansichten">
       <a id="tab-today" href="#heute" aria-current="page">Heute</a>
+      <a id="tab-achievements" href="#erfolge">Erfolge</a>
       <a id="tab-map" href="#karte">Karte</a>
     </nav>
     <section id="heute" aria-labelledby="steps-title">
@@ -41,21 +42,38 @@
         <p class="step-source">Web-App · Health Connect ist in der Android-App verfügbar.</p>
         <p id="step-status" role="status">Die Browserzählung startet automatisch bei sichtbarer Seite.</p>
       </div>
-      <section class="level-panel" aria-labelledby="walk-level">
-        <h2 id="walk-level">Level 1</h2>
-        <p id="step-lifetime">0 Schritte insgesamt</p>
-        <progress id="level-progress" max="100000" value="0" aria-label="Fortschritt zum nächsten Level"></progress>
-        <p id="level-next">Noch 100.000 bis Level 2.</p>
-      </section>
-      <section class="walk-panel" aria-labelledby="collection-title">
-        <h2 id="collection-title">Besuchsabzeichen</h2>
-        <div id="visit-badges"></div>
+      <section class="walk-panel" aria-labelledby="today-discoveries-title">
+        <h2 id="today-discoveries-title">Heute entdeckt</h2>
+        <p id="today-discovery-progress"></p>
+        <progress id="today-discovery-meter" max="10" value="0" aria-label="Fortschritt zu zehn Entdeckungen heute"></progress>
+        <div id="today-discoveries"></div>
       </section>
       <section class="walk-panel" aria-labelledby="walk-title">
         <h2 id="walk-title">Striesen entdecken</h2>
         <p>Auf der Karte siehst du die Ziele in Striesen, Gruna und Blasewitz. Vor Ort schaltest du ihre Geschichten frei.</p>
         <p id="walk-status" role="status"></p>
         <div id="walk-notices"></div>
+      </section>
+    </section>
+    <section id="erfolge" aria-label="Erfolge" hidden>
+      <section class="level-panel" aria-labelledby="walk-level">
+        <h2>Schritte und Tagesziele</h2>
+        <h3 id="walk-level">Schritt-Level 1</h3>
+        <p id="step-lifetime">0 Schritte insgesamt</p>
+        <progress id="level-progress" max="100000" value="0" aria-label="Fortschritt zum nächsten Level"></progress>
+        <p id="level-next">Noch 100.000 bis Level 2.</p>
+        <p id="step-days-10000"></p>
+        <p id="step-days-20000"></p>
+      </section>
+      <section class="walk-panel" aria-labelledby="collection-title">
+        <h2 id="collection-title">Besuchsabzeichen</h2>
+        <div id="visit-badges"></div>
+      </section>
+      <section class="level-panel" aria-labelledby="discovery-level">
+        <h2 id="discovery-level">Entdecker-Level 1</h2>
+        <p id="discovery-total"></p>
+        <progress id="discovery-level-progress" max="100" value="0" aria-label="Fortschritt zum nächsten Entdecker-Level"></progress>
+        <p id="discovery-days"></p>
       </section>
     </section>
     <section id="karte" aria-label="Karte von Striesen, Gruna und Blasewitz" hidden>
@@ -93,7 +111,7 @@
     <footer>
       <details>
         <summary>Datenschutz und Quellen</summary>
-        <p>Schrittzahl, Entdeckungen und Besuche bleiben in diesem Browser. Der Browser verwendet Standort- und Bewegungsdaten, solange die Seite sichtbar ist. Beim Kartenabruf erhält der Kachelanbieter den angezeigten Ausschnitt und Verbindungsdaten. GitHub Pages protokolliert IP-Adressen zu Sicherheitszwecken.</p>
+        <p>Schrittzahl, Entdeckungen und Besuche bleiben in diesem Browser. Der Browser verwendet Standort- und Bewegungsdaten, solange die Seite sichtbar ist. Beim Kartenabruf erhält der Kachelanbieter den angezeigten Ausschnitt und Verbindungsdaten. Fotos werden erst beim Öffnen einer freigeschalteten Ortskarte von GitHub Pages geladen und vorübergehend gespeichert. GitHub Pages erhält dabei die Bildadresse und protokolliert IP-Adressen zu Sicherheitszwecken. GPS-Koordinaten werden beim Bildabruf nicht übertragen.</p>
         <p><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a> · <a href="https://www.govdata.de/suche/daten/stadtteilecf51d">Stadtteilgrenzen: Landeshauptstadt Dresden</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">Wikipedia-Auszüge: CC BY-SA 4.0</a></p>
       </details>
     </footer>
@@ -106,6 +124,7 @@
     <p id="detail-distance" hidden></p>
     <p id="detail-locked" hidden>Die Geschichte wird freigeschaltet, wenn du in der Nähe des Ziels bist.</p>
     <figure id="detail-photo" hidden><img alt=""><figcaption></figcaption></figure>
+    <p id="detail-photo-status" role="status" hidden></p>
     <div id="detail-themes" class="choice-group" aria-label="Themen" hidden></div>
     <div id="detail-excerpt"></div>
     <p id="detail-sources"><a id="detail-source" target="_blank" rel="noopener noreferrer">Wikipedia-Artikel</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a></p>

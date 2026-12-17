@@ -3,7 +3,7 @@ const levelSize = 100000;
 const stepKey = 'striesen-zu-fuss:steps:v1';
 const number = new Intl.NumberFormat('de-DE');
 
-function localDay(now) {
+export function localDay(now) {
   return [now.getFullYear(), now.getMonth() + 1, now.getDate()].join('-');
 }
 
@@ -88,10 +88,17 @@ export function mountSteps(element) {
       try { days = readStepDays(localStorage); }
       catch { hasStorage = false; }
     }
-    const lifetime = Object.entries(days).reduce((sum, [key, steps]) => sum + (key === day ? 0 : steps), total ?? 0);
+    if (total !== null) days[day] = total;
+    const dailyTotals = Object.values(days);
+    const lifetime = dailyTotals.reduce((sum, steps) => sum + steps, 0);
+    for (const threshold of [10000, 20000]) {
+      const completed = dailyTotals.filter(steps => steps >= threshold).length;
+      element('step-days-' + threshold).textContent = number.format(completed) +
+        (completed === 1 ? ' Tag' : ' Tage') + ' mit mindestens ' + number.format(threshold) + ' Schritten';
+    }
     const level = Math.floor(lifetime / levelSize) + 1;
     const intoLevel = lifetime % levelSize;
-    element('walk-level').textContent = 'Level ' + number.format(level);
+    element('walk-level').textContent = 'Schritt-Level ' + number.format(level);
     element('step-lifetime').textContent = number.format(lifetime) + ' Schritte insgesamt';
     element('level-progress').value = intoLevel;
     element('level-next').textContent = 'Noch ' + number.format(levelSize - intoLevel) + ' bis Level ' + number.format(level + 1) + '.';

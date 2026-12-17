@@ -28,6 +28,32 @@ export function distanceInMeters(lat, lon, targetLat, targetLon) {
   return 12742000 * Math.asin(Math.min(1, Math.sqrt(a)));
 }
 
+export function loadDiscoveries(storage, key, visits) {
+  const discoveries = new Map([...visits].map(id => [id, null]));
+  const saved = JSON.parse(storage.getItem(key) ?? '[]');
+  const entries = Array.isArray(saved) ? saved.map(id => [id, null]) : Object.entries(saved ?? {});
+  for (const [key, day] of entries) {
+    const id = Number(key);
+    if (Number.isSafeInteger(id) && id > 0) {
+      discoveries.set(id, /^\d{4}-\d{1,2}-\d{1,2}$/.test(day) ? day : null);
+    }
+  }
+  return discoveries;
+}
+
+export function discoveryProgress(discoveries, today) {
+  const days = new Map();
+  for (const day of discoveries.values()) {
+    if (day !== null) days.set(day, (days.get(day) ?? 0) + 1);
+  }
+  return {
+    today: days.get(today) ?? 0,
+    daysWithTen: [...days.values()].filter(count => count >= 10).length,
+    level: Math.floor(discoveries.size / 100) + 1,
+    intoLevel: discoveries.size % 100,
+  };
+}
+
 export function createTour(places, boundaries, config, onDiscover = () => {}) {
   const revealed = new Set();
   let seen = new Map();
