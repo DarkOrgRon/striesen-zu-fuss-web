@@ -676,6 +676,594 @@
           "name": "Kunst"
         }
       ]
+    },
+    {
+      "id": 2693263,
+      "revision": 269367787,
+      "title": "Zigarettenfabrik Jasmatzi",
+      "name": "Jasmatzi-Tabakfabrik",
+      "articleCoordinates": {
+        "lat": 51.03972222,
+        "lon": 13.80055556
+      },
+      "lat": 51.040026,
+      "lon": 13.800882,
+      "district": "52",
+      "category": "Industriekultur",
+      "excerpt": "Die ehemalige Zigarettenfabrik erinnert daran, wie bedeutend die Tabakindustrie einst für Striesen war.",
+      "meeting": "Auf dem Südgehweg der Glashütter Straße vor dem ehemaligen Fabrikkomplex. Die Gebäude lassen sich von außen ansehen.",
+      "meetingSource": "https://www.openstreetmap.org/way/27113127",
+      "source": "https://de.wikipedia.org/?curid=2693263",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Dresden_Gottleubaer_Stra%C3%9Fe_Ecke_Glash%C3%BCtter_Szra%C3%9Fe_-_Jasmatzi_-_2022-12-01.jpg",
+        "file": "photos/2693263.jpg",
+        "author": "Adornix",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Georg Anton Jasmatzi gründete Ende des 19. Jahrhunderts ein Unternehmen, das sich zu einem der wichtigsten Striesener Tabakhersteller entwickelte.",
+          "source": "https://denkmalliste.denkmalpflege.sachsen.de/CardoMap/Denkmalliste_Report.aspx?HIDA_Nr=09213320"
+        },
+        {
+          "name": "Architektur",
+          "text": "An der Glashütter Straße steht ein Fabrikensemble mit Bauten aus mehreren Phasen. Der Bau mit der Hausnummer 94 entstand nach Plänen von Rose & Röhle.",
+          "source": "https://denkmalliste.denkmalpflege.sachsen.de/CardoMap/Denkmalliste_Report.aspx?HIDA_Nr=09213320"
+        },
+        {
+          "name": "Kunst",
+          "text": "Zwei Putten am Eingang und der Fassadenschmuck setzten gestalterische Akzente am ehemaligen Hauptkontor.",
+          "source": "https://denkmalliste.denkmalpflege.sachsen.de/CardoMap/Denkmalliste_Report.aspx?HIDA_Nr=09213320"
+        }
+      ]
+    },
+    {
+      "id": 5964831,
+      "revision": 218681019,
+      "title": "König-Friedrich-August-Häuser",
+      "name": "König-Friedrich-August-Häuser",
+      "articleCoordinates": {
+        "lat": 51.04125,
+        "lon": 13.79583333
+      },
+      "lat": 51.041132,
+      "lon": 13.796365,
+      "district": "53",
+      "category": "Stadtgeschichte",
+      "excerpt": "Die genossenschaftliche Wohnanlage entstand 1910 und 1911 mit 124 Wohnungen.",
+      "meeting": "Westgehweg der Junghansstraße zwischen Kipsdorfer und Glashütter Straße. Die Innenhöfe bleiben außen vor.",
+      "meetingSource": "https://www.openstreetmap.org/way/211928137",
+      "source": "https://de.wikipedia.org/?curid=5964831",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:WPK%C3%B6nig-Friedrich-August-H%C3%A4user.jpg",
+        "file": "photos/5964831.jpg",
+        "author": "adornix",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Die Wohnanlage war das erste Projekt des 1910 gegründeten Kleinwohnungs-Bauvereins Dresden. Der Name erinnert an den sächsischen König Friedrich August III.",
+          "source": "https://de.wikipedia.org/?curid=5964831"
+        },
+        {
+          "name": "Architektur",
+          "text": "Theodor Richter entwarf die Hauszeilen so, dass sich zwei große Höfe zur Junghansstraße hin öffnen.",
+          "source": "https://de.wikipedia.org/?curid=5964831"
+        },
+        {
+          "name": "Kunst",
+          "text": "Achte auf den geometrisch gegliederten Giebel der mittleren Hauszeile und auf den Fassadenschmuck über den Eingängen an der Glashütter Straße.",
+          "source": "https://de.wikipedia.org/?curid=5964831"
+        }
+      ]
+    },
+    {
+      "id": 6122957,
+      "revision": 259457768,
+      "title": "Liste der Kulturdenkmale in Striesen",
+      "name": "Rudolf-Schilling-Häuser",
+      "articleCoordinates": {
+        "lat": 51.0476,
+        "lon": 13.7818
+      },
+      "lat": 51.047794,
+      "lon": 13.782013,
+      "district": "54",
+      "category": "Stadtgeschichte",
+      "excerpt": "Schilling & Graebner entwarfen diese genossenschaftliche Wohnanlage in Striesen.",
+      "meeting": "Am Südgehweg der Wormser Straße bei Hausnummer 22, an der Ecke zur Holbeinstraße.",
+      "meetingSource": "https://www.openstreetmap.org/way/413052888",
+      "source": "https://de.wikipedia.org/?curid=6122957",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Rudolf-Schilling-H%C3%A4user_Holbeinstra%C3%9Fe_schr%C3%A4g_Dresden_2011.jpg",
+        "file": "photos/6122957.jpg",
+        "author": "adornix",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Die Wohnhäuser entstanden ab 1910 für den Dresdner Spar- und Bauverein, der den genossenschaftlichen Wohnungsbau in Dresden vorantrieb.",
+          "source": "https://denkmalliste.denkmalpflege.sachsen.de/CardoMap/Denkmalliste_Report.aspx?HIDA_Nr=09213482"
+        },
+        {
+          "name": "Architektur",
+          "text": "Die Anlage fasst mehrere Straßenfronten zusammen. Der Denkmaleintrag ordnet sie zwischen Jugendstil und Reformarchitektur ein.",
+          "source": "https://denkmalliste.denkmalpflege.sachsen.de/CardoMap/Denkmalliste_Report.aspx?HIDA_Nr=09213482"
+        },
+        {
+          "name": "Kunst",
+          "text": "Die Eingänge und Fassaden setzen Akzente in den langen Häuserzeilen. Der Denkmaleintrag hebt die künstlerische Gestaltung der Wohnanlage hervor.",
+          "source": "https://denkmalliste.denkmalpflege.sachsen.de/CardoMap/Denkmalliste_Report.aspx?HIDA_Nr=09213482"
+        }
+      ]
+    },
+    {
+      "id": 4615887,
+      "revision": 269188746,
+      "title": "Liste der Brunnen und Wasserspiele in Dresden",
+      "name": "Findlingsbrunnen Altgruna",
+      "articleCoordinates": {
+        "lat": 51.03411961,
+        "lon": 13.78546
+      },
+      "lat": 51.0342162,
+      "lon": 13.7851889,
+      "district": "57",
+      "category": "Brunnen",
+      "excerpt": "Eiszeitliche Findlinge bilden die Mitte des Brunnens am früheren Grunaer Dorfplatz.",
+      "meeting": "Auf der Fußgängerfläche Altgruna westlich des Findlingsbrunnens, am Zugang von der Zwinglistraße.",
+      "meetingSource": "https://www.openstreetmap.org/way/106432686",
+      "source": "https://de.wikipedia.org/?curid=4615887",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Findlingsbrunnen_Gruna.JPG",
+        "file": "photos/4615887.jpg",
+        "author": "Paulae",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Die Brunnenanlage wurde ab 1980 gestaltet und 1991 übergeben. Seit 2004 findet hier das Grunaer Brunnenfest statt.",
+          "source": "https://www.dresdens-stadtteile.de/docs/ost/gruna/strassen_gruna/"
+        },
+        {
+          "name": "Architektur",
+          "text": "Die Brunnenanlage entstand bei der Neugestaltung des alten Dorfplatzes und liegt mitten in der Fußgängerzone.",
+          "source": "https://www.dresdens-stadtteile.de/docs/ost/gruna/strassen_gruna/"
+        },
+        {
+          "name": "Kunst",
+          "text": "Bildhauer Eberhard Wolf arrangierte Gesteinsblöcke, darunter Findlinge aus dem Tagebau Welzow.",
+          "source": "https://www.dresdens-stadtteile.de/docs/ost/gruna/strassen_gruna/"
+        }
+      ]
+    },
+    {
+      "id": 12765046,
+      "revision": 267353201,
+      "title": "Lutherlinde Gruna",
+      "name": "Lutherlinde Altgruna",
+      "articleCoordinates": {
+        "lat": 51.034324,
+        "lon": 13.786224
+      },
+      "lat": 51.0344433,
+      "lon": 13.786192,
+      "district": "57",
+      "category": "Stadtgeschichte",
+      "excerpt": "Kinder pflanzten die Linde 1883 auf Grunas damaligem Dorfanger.",
+      "meeting": "Auf dem Fußweg Altgruna nördlich der Linde, westlich der Rosenbergstraße.",
+      "meetingSource": "https://www.openstreetmap.org/way/25370043",
+      "source": "https://de.wikipedia.org/?curid=12765046",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Lutherlinde_Gruna_Sommer_(1).jpg",
+        "file": "photos/12765046.jpg",
+        "author": "DynaMoToR",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Die Pflanzung im November 1883 erinnerte an den 400. Geburtstag Martin Luthers. Die Linde überstand die Luftangriffe im Februar 1945.",
+          "source": "https://de.wikipedia.org/?curid=12765046"
+        },
+        {
+          "name": "Architektur",
+          "text": "Der Baum stand einst zwischen den Häusern des Dorfkerns. Heute prägt ein 17-geschossiger Plattenbau seine unmittelbare Umgebung.",
+          "source": "https://de.wikipedia.org/?curid=12765046"
+        },
+        {
+          "name": "Kunst",
+          "text": "Am Stamm erinnert ein hölzernes Schild mit Inschrift an das Pflanzjahr und den Anlass.",
+          "source": "https://de.wikipedia.org/?curid=12765046"
+        }
+      ]
+    },
+    {
+      "id": 12289598,
+      "revision": 272100482,
+      "title": "Liste von Villen in Dresden",
+      "name": "Akazienhof",
+      "articleCoordinates": {
+        "lat": 51.035561,
+        "lon": 13.788668
+      },
+      "lat": 51.035642,
+      "lon": 13.7884605,
+      "district": "57",
+      "category": "Stadtgeschichte",
+      "excerpt": "Die um 1890 entstandene Villa wurde als Rosenbergvilla und später als Kindergarten bekannt.",
+      "meeting": "Auf dem öffentlichen Fußweg westlich des Akazienhofs an der Schneebergstraße 16, außerhalb des Grundstücks.",
+      "meetingSource": "https://www.openstreetmap.org/way/31799647",
+      "source": "https://de.wikipedia.org/?curid=12289598",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Schneebergstra%C3%9Fe_16.jpg",
+        "file": "photos/12289598.jpg",
+        "author": "adornix",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Von 1954 bis 1996 besuchten Kinder den Kindergarten im Akazienhof. Der Stadtteilverein hat Erinnerungen an diese Jahre gesammelt.",
+          "source": "https://dresden-gruna.de/event/ausstellungseroeffnung-der-akazienhof-im-wandel-der-zeit/"
+        },
+        {
+          "name": "Architektur",
+          "text": "Die Villenliste verortet den Bau an der heutigen Schneebergstraße. Historische Berichte führen ihn auch unter der früheren Adresse Rosenbergstraße 32.",
+          "source": "https://dresden-gruna.de/event/ausstellungseroeffnung-der-akazienhof-im-wandel-der-zeit/"
+        },
+        {
+          "name": "Kunst",
+          "text": "Das Foto hält die historische Ansicht fest. Der Stadtteilverein hat Fotografien und persönliche Erinnerungsstücke in einer Ausstellung zur Villa zusammengetragen.",
+          "source": "https://dresden-gruna.de/event/ausstellungseroeffnung-der-akazienhof-im-wandel-der-zeit/"
+        }
+      ]
+    },
+    {
+      "id": 4817789,
+      "revision": 262289446,
+      "title": "Landgraben (Dresden)",
+      "name": "Grunaer Landgraben an der Bodenbacher Straße",
+      "articleCoordinates": {
+        "lat": 51.04636,
+        "lon": 13.81462
+      },
+      "lat": 51.0310038,
+      "lon": 13.7864003,
+      "district": "57",
+      "category": "Stadtgeschichte",
+      "excerpt": "Der Landgraben entwässert Teile des Dresdner Südostens und fließt in Blasewitz in die Elbe.",
+      "meeting": "Auf dem öffentlichen Gehweg der Bodenbacher Straße südlich des Rothermundtparks. Den Graben nur vom Weg aus ansehen.",
+      "meetingSource": "https://www.openstreetmap.org/way/1499332690",
+      "source": "https://de.wikipedia.org/?curid=4817789",
+      "photo": {
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Dresden_landgraben.JPG",
+        "file": "photos/4817789.jpg",
+        "author": "Z thomas",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Historische Karten verwendeten den Namen Landgraben für mehrere Abschnitte des Gewässersystems. Besonders eng ist der Name mit dem alten Dorf Gruna verbunden.",
+          "source": "https://www.umwelt.sachsen.de/umwelt/infosysteme/owk_steckbriefe_22/Steckbrief_FWK_DESN_53719516.pdf"
+        },
+        {
+          "name": "Architektur",
+          "text": "An der Bodenbacher Straße verläuft das Gewässer ein kurzes Stück unterirdisch. Anderswo bestimmen offene Grabenabschnitte das Bild.",
+          "source": "https://www.openstreetmap.org/way/23784124"
+        },
+        {
+          "name": "Kunst",
+          "text": "Das Foto zeigt den Landgraben an einem anderen Abschnitt. Es macht sichtbar, wie steinerne Einfassungen das Gewässer im Stadtbild formen.",
+          "source": "https://commons.wikimedia.org/wiki/File:Dresden_landgraben.JPG"
+        }
+      ]
+    },
+    {
+      "id": 10992332,
+      "revision": 273029979,
+      "title": "Busverkehr in Dresden",
+      "name": "Busbetriebshof Gruna",
+      "articleCoordinates": {
+        "lat": 51.0265587,
+        "lon": 13.7788472
+      },
+      "lat": 51.027716,
+      "lon": 13.777183,
+      "district": "57",
+      "category": "Industriekultur",
+      "excerpt": "An der Tiergartenstraße befindet sich der zentrale Busbetriebshof der Dresdner Verkehrsbetriebe.",
+      "meeting": "Am öffentlichen Wartebereich der Haltestelle Betriebshof Gruna in der Tiergartenstraße. Das Betriebsgelände bleibt außen vor.",
+      "meetingSource": "https://www.openstreetmap.org/way/4496154",
+      "source": "https://de.wikipedia.org/?curid=10992332",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Dresden,_Tiergartenstra%C3%9Fe_96,_Dresdner_Verkehrsbetriebe,_Betriebshof_Gruna,_17.6.2.40-090536.jpg",
+        "file": "photos/10992332.jpg",
+        "author": "Albrecht Voß",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Der ab 1992 genutzte Betriebshof ersetzte unter anderem das frühere Busdepot in Blasewitz.",
+          "source": "https://de.wikipedia.org/?curid=10992332"
+        },
+        {
+          "name": "Architektur",
+          "text": "Zur Anlage gehören offene und geschlossene Abstellhallen sowie Einrichtungen für Wartung und Betankung.",
+          "source": "https://de.wikipedia.org/?curid=10992332"
+        },
+        {
+          "name": "Kunst",
+          "text": "Die historische Aufnahme des Dresdner Stadtbildarchivs dokumentiert das Zusammenspiel aus Busflotte, Abstellfläche und flachen Betriebsbauten.",
+          "source": "https://commons.wikimedia.org/wiki/File:Dresden,_Tiergartenstra%C3%9Fe_96,_Dresdner_Verkehrsbetriebe,_Betriebshof_Gruna,_17.6.2.40-090536.jpg"
+        }
+      ]
+    },
+    {
+      "id": 10178214,
+      "revision": 272999994,
+      "title": "Europabrunnen (Dresden)",
+      "name": "Europabrunnen am Königsheimplatz",
+      "articleCoordinates": {
+        "lat": 51.054009,
+        "lon": 13.786128
+      },
+      "lat": 51.0539465,
+      "lon": 13.7861162,
+      "district": "51",
+      "category": "Brunnen",
+      "excerpt": "Georg Wrbas Figurengruppe zeigt Europa auf dem Stier.",
+      "meeting": "Auf dem Fußweg auf der Südseite der Brunnenanlage am Königsheimplatz.",
+      "meetingSource": "https://www.openstreetmap.org/way/30583739",
+      "source": "https://de.wikipedia.org/?curid=10178214",
+      "photo": {
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Europabrunnen_am_K%C3%B6nigsheimplatz_Dresden_1.JPG",
+        "file": "photos/10178214.jpg",
+        "author": "Brücke-Osteuropa",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Nach der Eingemeindung von Blasewitz 1921 ließ Dresden die Brunnenanlage gestalten. Sie wurde 1922 eingeweiht.",
+          "source": "https://de.wikipedia.org/?curid=10178214"
+        },
+        {
+          "name": "Architektur",
+          "text": "Ein Hochbecken, zwei längliche Becken und Sandstein aus dem Raum Pirna bestimmen die Anlage.",
+          "source": "https://de.wikipedia.org/?curid=10178214"
+        },
+        {
+          "name": "Kunst",
+          "text": "Die bronzene Figurengruppe wurde 1944 abgenommen und schwer beschädigt. Eine Neuanfertigung kehrte 1995 an den Platz zurück.",
+          "source": "https://de.wikipedia.org/?curid=10178214"
+        }
+      ]
+    },
+    {
+      "id": 4965143,
+      "revision": 240806355,
+      "title": "Villa Marienlust (Dresden)",
+      "name": "Villa Marienlust",
+      "articleCoordinates": {
+        "lat": 51.05341007,
+        "lon": 13.80582333
+      },
+      "lat": 51.0532291,
+      "lon": 13.8058824,
+      "district": "51",
+      "category": "Stadtgeschichte",
+      "excerpt": "Aus einem Sommerhaus wurde der Wohnsitz des sächsischen Ministerpräsidenten Walther Schieck.",
+      "meeting": "Am öffentlichen Fußweg an der Naumannstraße vor der Villa, außerhalb des Grundstücks.",
+      "meetingSource": "https://www.openstreetmap.org/way/457031127",
+      "source": "https://de.wikipedia.org/?curid=4965143",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Naumannstra%C3%9Fe_3_Villa_Dresden.jpg",
+        "file": "photos/4965143.jpg",
+        "author": "Paulae",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Der Apotheker Otto Schneider ließ 1849 ein Sommerhaus am Blasewitzer Elbufer errichten. Schieck wohnte dort während seiner Amtszeit von 1930 bis 1933.",
+          "source": "https://de.wikipedia.org/?curid=4965143"
+        },
+        {
+          "name": "Architektur",
+          "text": "Schilling & Graebner bauten das ursprüngliche Sommerhaus 1907 zu seiner heutigen Größe aus.",
+          "source": "https://de.wikipedia.org/?curid=4965143"
+        },
+        {
+          "name": "Kunst",
+          "text": "Schau von der Straße auf die Giebel und Fenster. Das Foto zeigt, wie die verschiedenen Dachformen die Fassade gliedern.",
+          "source": "https://de.wikipedia.org/?curid=4965143"
+        }
+      ]
+    },
+    {
+      "id": 5477431,
+      "revision": 270960675,
+      "title": "Villa Weigang (Dresden)",
+      "name": "Villa Weigang",
+      "articleCoordinates": {
+        "lat": 51.056064,
+        "lon": 13.801494
+      },
+      "lat": 51.055858,
+      "lon": 13.801299,
+      "district": "51",
+      "category": "Stadtgeschichte",
+      "excerpt": "Die repräsentative Villa aus den 1890er-Jahren ist als Dresdner Standesamt bekannt.",
+      "meeting": "Am nördlichen Gehweg der Goetheallee vor dem Bereich des Standesamts, außerhalb des Grundstücks.",
+      "meetingSource": "https://www.openstreetmap.org/way/798923229",
+      "source": "https://de.wikipedia.org/?curid=5477431",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Dresden_Standesamt_Villa_Weigang.jpg",
+        "file": "photos/5477431.jpg",
+        "author": "User:Kolossos",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Max Georg Poscharsky begann 1894 mit dem Bau. Druckereibesitzer Otto Weigang erwarb das noch unfertige Haus im Jahr darauf.",
+          "source": "https://de.wikipedia.org/?curid=5477431"
+        },
+        {
+          "name": "Architektur",
+          "text": "Poscharsky entwarf die Villa für das Grundstück an der damaligen Emser Allee. Das Gebäude wurde später restauriert und als Standesamt genutzt.",
+          "source": "https://de.wikipedia.org/?curid=5477431"
+        },
+        {
+          "name": "Kunst",
+          "text": "Das Foto zeigt die reich geschmückte Fassade. Von der Goetheallee lassen sich die plastisch hervorgehobenen Fenster und der Dachaufbau erkennen.",
+          "source": "https://de.wikipedia.org/?curid=5477431"
+        }
+      ]
+    },
+    {
+      "id": 5697877,
+      "revision": 215882280,
+      "title": "Pernwaldhaus",
+      "name": "Pernwaldhaus",
+      "articleCoordinates": {
+        "lat": 51.05667,
+        "lon": 13.79732
+      },
+      "lat": 51.05713,
+      "lon": 13.797681,
+      "district": "51",
+      "category": "Stadtgeschichte",
+      "excerpt": "Die Villa im Landhausstil wurde 1892 für den Schriftsteller Franz Schönthan von Pernwaldt gebaut.",
+      "meeting": "Auf dem südlichen Gehweg der Goetheallee bei Hausnummer 24. Das Haus bleibt von außen zu besichtigen.",
+      "meetingSource": "https://www.openstreetmap.org/way/4498864",
+      "source": "https://de.wikipedia.org/?curid=5697877",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Goethealle_24_Dresden_1.jpg",
+        "file": "photos/5697877.jpg",
+        "author": "Ricardalovesmonuments",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "In der Villa waren nach ihrer Zeit als Wohnhaus unter anderem das niederländische Generalkonsulat und eine Schule untergebracht.",
+          "source": "https://de.wikipedia.org/?curid=5697877"
+        },
+        {
+          "name": "Architektur",
+          "text": "Schilling & Graebner entwarfen das Haus mit unregelmäßigem Grundriss, Fachwerk und einem seitlich angesetzten Treppenturm.",
+          "source": "https://de.wikipedia.org/?curid=5697877"
+        },
+        {
+          "name": "Kunst",
+          "text": "Der aufwendig verzierte Giebel an der Goetheallee gehört zur Straßenseite der Villa.",
+          "source": "https://de.wikipedia.org/?curid=5697877"
+        }
+      ]
+    },
+    {
+      "id": 5789319,
+      "revision": 166810050,
+      "title": "Villa Stock (Dresden)",
+      "name": "Villa Stock",
+      "articleCoordinates": {
+        "lat": 51.057463,
+        "lon": 13.787182
+      },
+      "lat": 51.0574585,
+      "lon": 13.787308,
+      "district": "51",
+      "category": "Stadtgeschichte",
+      "excerpt": "Das Landhaus von 1870 gehört zu den früheren Villen am Blasewitzer Waldpark.",
+      "meeting": "Auf dem westlichen Gehweg der Händelallee bei Hausnummer 14, außerhalb des Grundstücks.",
+      "meetingSource": "https://www.openstreetmap.org/way/4498865",
+      "source": "https://de.wikipedia.org/?curid=5789319",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Villa_Stock_H%C3%A4ndelallee_14_Dresden_2.JPG",
+        "file": "photos/5789319.jpg",
+        "author": "Paulae",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Franz Albert Stock ließ das Landhaus errichten, bevor sich die Umgebung zum ausgeprägten Villenviertel entwickelte.",
+          "source": "https://de.wikipedia.org/?curid=5789319"
+        },
+        {
+          "name": "Architektur",
+          "text": "Das hohe Walmdach und die Fensterformen erinnern an die französische Renaissance. Sandstein und rote Klinker verweisen auf niederländische Vorbilder.",
+          "source": "https://de.wikipedia.org/?curid=5789319"
+        },
+        {
+          "name": "Kunst",
+          "text": "Die hellen Sandsteinquader heben Ecken und Sockel optisch vom roten Mauerwerk ab.",
+          "source": "https://de.wikipedia.org/?curid=5789319"
+        }
+      ]
+    },
+    {
+      "id": 7500251,
+      "revision": 250970056,
+      "title": "Straßenbahnhof Blasewitz",
+      "name": "Alter Straßenbahnhof Blasewitz",
+      "articleCoordinates": {
+        "lat": 51.04583333,
+        "lon": 13.81222222
+      },
+      "lat": 51.0455877,
+      "lon": 13.8121804,
+      "district": "51",
+      "category": "Industriekultur",
+      "excerpt": "Hier wurde 1872 Dresdens erstes Pferdebahndepot eröffnet.",
+      "meeting": "Am öffentlichen Fußweg auf der Straßenseite des alten Depots an der Tolkewitzer Straße 38.",
+      "meetingSource": "https://www.openstreetmap.org/way/1569257310",
+      "source": "https://de.wikipedia.org/?curid=7500251",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tolkewitzer_Stra%C3%9Fe_2011-09_013.jpg",
+        "file": "photos/7500251.jpg",
+        "author": "Don-kun, Kolossos",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Nach der Elektrifizierung der Strecke diente das Depot ab 1890 elektrischen Straßenbahnen. Später wurden auch Busse dort abgestellt.",
+          "source": "https://de.wikipedia.org/?curid=7500251"
+        },
+        {
+          "name": "Architektur",
+          "text": "Stadtbaurat Paul Wolf entwarf die 1925 errichteten, heute denkmalgeschützten Hallen als Spannbetonkonstruktion.",
+          "source": "https://de.wikipedia.org/?curid=7500251"
+        },
+        {
+          "name": "Kunst",
+          "text": "Das Foto dokumentiert die Umnutzung des alten Depots. Beim Blick von der Straße lassen sich die früheren Hallen trotz neuer Nutzung wiedererkennen.",
+          "source": "https://de.wikipedia.org/?curid=7500251"
+        }
+      ]
     }
   ]
 }
