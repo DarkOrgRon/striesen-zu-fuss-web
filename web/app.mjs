@@ -1,20 +1,45 @@
 import { searchCenters, tiles } from './config.mjs';
-import { coinBalance, lockedPlaces, loadUnlockedPlaces, nearestPack, packPrice, packSize, createTour, discoveryProgress, distanceInMeters, districtAt, loadDiscoveries, loadVisits, saveVisits, searchCandidates, simulationSamples } from './domain.mjs';
+import { coinBalance, createRevisitTracker, revisitCoins, lockedPlaces, loadUnlockedPlaces, nearestPack, packPrice, packSize, createTour, discoveryProgress, distanceInMeters, districtAt, loadDiscoveries, loadVisits, saveVisits, searchCandidates, simulationSamples } from './domain.mjs';
 import { localDay, mountSteps } from './steps.mjs';
 
 const element = id => document.getElementById(id);
 const review = new URLSearchParams(location.search).get('datenpruefung') === '1';
 const revealKey = 'striesen-zu-fuss:discovered:v1';
 const unlockKey = 'striesen-zu-fuss:unlocked:v1';
+const revisitKey = 'striesen-zu-fuss:revisits:v1';
+const resetKey = 'striesen-zu-fuss:reset:v1';
 const read = async file => {
   const response = await fetch('data/' + file);
   if (!response.ok) throw new Error(file);
   return response.json();
 };
 
-mountSteps(element);
+const stopSteps = mountSteps(element);
+let stopLocation = () => {};
 
 let openMap = () => {};
+const resetDialog = element('reset-dialog');
+element('reset-progress').hidden = review;
+element('reset-progress').onclick = () => resetDialog.showModal();
+element('confirm-reset').onclick = async () => {
+  const button = element('confirm-reset');
+  button.disabled = true;
+  try {
+    stopSteps();
+    stopLocation();
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith('striesen-zu-fuss:') && key !== resetKey) localStorage.removeItem(key);
+    }
+    localStorage.setItem(resetKey, String(Date.now()));
+    await globalThis.caches?.delete('striesen-photos-v1').catch(() => {});
+    history.replaceState(null, '', location.pathname + location.search + '#heute');
+    location.reload();
+  } catch {
+    element('reset-status').textContent = 'App-Daten konnten nicht vollständig gelöscht werden.';
+    button.disabled = false;
+  }
+};
+window.addEventListener('storage', event => { if (event.key === resetKey) location.reload(); });
 function updateView() {
   const tabs = { heute: 'tab-today', erfolge: 'tab-achievements', karte: 'tab-map' };
   const page = Object.hasOwn(tabs, location.hash.slice(1)) ? location.hash.slice(1)
@@ -42,6 +67,12 @@ async function initialize() {
 
   let unlocked = new Set();
   try { unlocked = loadUnlockedPlaces(localStorage, unlockKey); } catch { /* Continue without unlock storage. */ }
+  function loadRevisits() {
+    try { return new Map(JSON.parse(localStorage.getItem(revisitKey) ?? '[]')); }
+    catch { return new Map(); }
+  }
+  let revisits = loadRevisits();
+  let trackRevisits = createRevisitTracker(places, config);
   let purchaseFix;
   let buying = false;
   let map;
@@ -293,7 +324,7 @@ async function initialize() {
   const purchaseButton = element('unlock-nearby');
   const purchaseStatus = element('unlock-status');
   function renderUnlock() {
-    const balance = coinBalance(unlocked, revealed);
+    const balance = coinBalance(unlocked, revealed, revisitCoins(revisits));
     element('coin-balance').textContent = balance + (balance === 1 ? ' Coin' : ' Coins');
     const enoughPlaces = lockedPlaces(places, unlocked, revealed).length >= packSize;
     purchaseButton.disabled = buying || balance < packPrice || !enoughPlaces;
@@ -307,7 +338,7 @@ async function initialize() {
     const currentUnlocks = loadUnlockedPlaces(localStorage, unlockKey);
     const currentDiscoveries = loadDiscoveries(localStorage, revealKey, loadVisits(localStorage));
     for (const [id, day] of revealed) if (!currentDiscoveries.has(id)) currentDiscoveries.set(id, day);
-    if (coinBalance(currentUnlocks, currentDiscoveries) < packPrice) return;
+    if (coinBalance(currentUnlocks, currentDiscoveries, revisitCoins(loadRevisits())) < packPrice) return;
     if (lockedPlaces(places, currentUnlocks, currentDiscoveries).length < packSize) return;
     const age = purchaseFix ? Date.now() - purchaseFix.time : Infinity;
     if (age < 0 || age > config.maximumFixAgeMillis || !purchaseFix ||
@@ -347,10 +378,11 @@ async function initialize() {
     finally { buying = false; renderUnlock(); }
   };
   window.addEventListener('storage', event => {
-    if (![unlockKey, revealKey].includes(event.key)) return;
+    if (![unlockKey, revealKey, revisitKey].includes(event.key)) return;
     try {
       unlocked = loadUnlockedPlaces(localStorage, unlockKey);
       revealed = loadDiscoveries(localStorage, revealKey, loadVisits(localStorage));
+      revisits = loadRevisits();
       refreshPlaces();
       renderDiscoveryProgress();
       renderUnlock();
@@ -406,8 +438,11 @@ async function initialize() {
     if (watch !== undefined) navigator.geolocation.clearWatch(watch);
     watch = undefined;
     purchaseFix = undefined;
+    trackRevisits = createRevisitTracker(places, config);
     setPosition(undefined);
   }
+
+  stopLocation = () => { pauseDiscovery(); tour?.stop(); };
 
   function startDiscovery() {
     if (review || document.hidden || watch !== undefined || locationBlocked) return;
@@ -429,6 +464,18 @@ async function initialize() {
         walkStatus.textContent = !inArea ? 'Du bist außerhalb des Testgebiets.'
           : accuracy > config.maximumAccuracyMeters ? 'GPS ist noch zu ungenau.'
           : 'Ortserkennung aktiv.';
+        const today = localDay(new Date()).split('-').map(part => part.padStart(2, '0')).join('-');
+        const result = trackRevisits(revisits, revealed, purchaseFix, today, Boolean(inArea));
+        if (result) {
+          try {
+            localStorage.setItem(revisitKey, JSON.stringify([...result.updated]));
+            revisits = result.updated;
+            if (result.rewarded) {
+              purchaseStatus.textContent = '+1 Coin für deinen Wiederbesuch bei „' + result.rewarded.name + '“.';
+              renderUnlock();
+            }
+          } catch { purchaseStatus.textContent = 'Wiederbesuch konnte nicht gespeichert werden.'; }
+        }
         const event = tour.sample({ lat, lon, accuracy, time: timestamp }, visits);
         if (event) {
           navigator.vibrate?.([180, 90, 180]);

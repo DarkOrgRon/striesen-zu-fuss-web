@@ -63,9 +63,9 @@ export function loadUnlockedPlaces(storage, key) {
   return new Set(Array.isArray(values) ? values.filter(id => Number.isSafeInteger(id) && id > 0) : []);
 }
 
-export function coinBalance(unlocked, discovered) {
+export function coinBalance(unlocked, discovered, revisitCoins = 0) {
   const earned = [...unlocked].filter(id => discovered.has(id)).length * discoveryCoins;
-  return packPrice + earned - (unlocked.size / packSize) * packPrice;
+  return packPrice + earned + revisitCoins - (unlocked.size / packSize) * packPrice;
 }
 
 export function lockedPlaces(places, unlocked, discovered) {
@@ -77,6 +77,57 @@ export function nearestPack(places, unlocked, discovered, lat, lon) {
     .map(place => ({ id: place.id, distance: distanceInMeters(lat, lon, place.lat, place.lon) }))
     .sort((a, b) => a.distance - b.distance || a.id - b.id)
     .slice(0, packSize).map(place => place.id);
+}
+
+export function revisitCoins(ledger) {
+  return [...ledger.values()].reduce((total, entry) => total + entry.coins, 0);
+}
+
+export function createRevisitTracker(places, config) {
+  let previousTime = -Infinity;
+  let previousId;
+  let consecutive = 0;
+  return (ledger, discovered, fix, today, inArea) => {
+    if (fix.time <= previousTime) return undefined;
+    if (fix.time - previousTime > config.maximumFixGapMillis) consecutive = 0;
+    previousTime = fix.time;
+    if (!(fix.accuracy > 0 && fix.accuracy <= config.maximumAccuracyMeters)) {
+      consecutive = 0;
+      return undefined;
+    }
+    const updated = new Map(ledger);
+    let changed = false;
+    let closest;
+    let nearest = Infinity;
+    for (const place of places) {
+      if (!discovered.has(place.id)) continue;
+      const distance = distanceInMeters(fix.lat, fix.lon, place.lat, place.lon);
+      const entry = ledger.get(place.id) ?? { armed: false, lastDay: '', coins: 0 };
+      if (distance - fix.accuracy > config.revisitExitMeters && !entry.armed) {
+        updated.set(place.id, { ...entry, armed: true });
+        changed = true;
+      }
+      if (distance < nearest || (distance === nearest && place.id < closest?.id)) {
+        nearest = distance;
+        closest = place;
+      }
+    }
+    const entry = updated.get(closest?.id);
+    let rewarded;
+    if (inArea && nearest <= config.radiusMeters && entry?.armed) {
+      consecutive = closest.id === previousId ? consecutive + 1 : 1;
+      previousId = closest.id;
+      if (consecutive >= config.requiredFixes) {
+        const firstDay = discovered.get(closest.id)?.split('-').map(part => part.padStart(2, '0')).join('-') ?? '';
+        const earned = today > firstDay && today > entry.lastDay;
+        updated.set(closest.id, { armed: false, lastDay: earned ? today : entry.lastDay, coins: entry.coins + Number(earned) });
+        if (earned) rewarded = closest;
+        changed = true;
+        consecutive = 0;
+      }
+    } else consecutive = 0;
+    return changed ? { updated, rewarded } : undefined;
+  };
 }
 
 export function createTour(places, boundaries, config, onDiscover = () => {}, canDiscover = () => true) {

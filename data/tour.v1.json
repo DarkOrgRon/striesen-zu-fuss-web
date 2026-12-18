@@ -1,6 +1,7 @@
 {
   "version": 1,
   "radiusMeters": 100,
+  "revisitExitMeters": 150,
   "requiredFixes": 2,
   "maximumAccuracyMeters": 35,
   "minimumIntervalMillis": 0,

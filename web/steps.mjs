@@ -198,4 +198,5 @@ export function mountSteps(element) {
   setInterval(render, 30000);
   render();
   enableMotion();
+  return () => stop();
 }

@@ -26,7 +26,7 @@
     </nav>
     <section id="unlock-panel" class="walk-panel" aria-labelledby="coin-balance" hidden>
       <h2 id="coin-balance">10 Coins</h2>
-      <p>Schalte die 10 nächsten Ziele frei. Eine Erstentdeckung bringt 5 Coins.</p>
+      <p>Eine Erstentdeckung bringt 5 Coins. Ein Wiederbesuch ab dem nächsten Tag bringt 1 Coin pro Ort und Tag.</p>
       <button id="unlock-nearby" type="button" class="primary" disabled>10 Ziele für 10 Coins freischalten</button>
       <p id="unlock-status" role="status"></p>
       <p id="unlock-hint" hidden></p>
@@ -116,6 +116,7 @@
       </section>
     </section>
     <footer>
+      <button id="reset-progress" type="button" hidden>App-Daten zurücksetzen</button>
       <details>
         <summary>Datenschutz und Quellen</summary>
         <p>Schrittzahl, Entdeckungen und Besuche bleiben in diesem Browser. Der Browser verwendet Standort- und Bewegungsdaten, solange die Seite sichtbar ist. Beim Kartenabruf erhält der Kachelanbieter den angezeigten Ausschnitt und Verbindungsdaten. Fotos werden erst beim Öffnen einer freigeschalteten Ortskarte von GitHub Pages geladen und vorübergehend gespeichert. GitHub Pages erhält dabei die Bildadresse und protokolliert IP-Adressen zu Sicherheitszwecken. GPS-Koordinaten werden beim Bildabruf nicht übertragen.</p>
@@ -123,6 +124,15 @@
       </details>
     </footer>
   </main>
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">Alle App-Daten löschen?</h2>
+    <p>Entdeckungen, Besuche, freigeschaltete Ziele, Coins und Schrittfortschritt werden in diesem Browser gelöscht. Danach startest du mit 10 Coins.</p>
+    <form method="dialog">
+      <button value="cancel" autofocus>Abbrechen</button>
+      <button id="confirm-reset" type="button">Endgültig zurücksetzen</button>
+    </form>
+    <p id="reset-status" role="status"></p>
+  </dialog>
   <dialog id="place-dialog" aria-labelledby="detail-title">
     <form method="dialog"><button class="close" aria-label="Schließen">×</button></form>
     <p id="detail-meta" class="eyebrow"></p>

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "textLicense": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
   "places": [
     {
@@ -1262,6 +1262,846 @@
           "name": "Kunst",
           "text": "Das Foto dokumentiert die Umnutzung des alten Depots. Beim Blick von der Straße lassen sich die früheren Hallen trotz neuer Nutzung wiedererkennen.",
           "source": "https://de.wikipedia.org/?curid=7500251"
+        }
+      ]
+    },
+    {
+      "id": 2411645,
+      "revision": 187879539,
+      "title": "Mietshaus Wittenberger Straße 72",
+      "name": "Zwillingshäuser Wittenberger Straße",
+      "articleCoordinates": {
+        "lat": 51.045444444444,
+        "lon": 13.794138888889
+      },
+      "lat": 51.0454282,
+      "lon": 13.7941801,
+      "district": "52",
+      "category": "Stadtgeschichte",
+      "excerpt": "Um 1900 entstanden an dieser Kreuzung zwei ähnlich gestaltete Eckhäuser.",
+      "meeting": "Gehweg der Tzschimmerstraße an der Ecke Wittenberger Straße, vor Nummer 72.",
+      "meetingSource": "https://www.openstreetmap.org/way/3752403",
+      "source": "https://de.wikipedia.org/?curid=2411645",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "author": "User:Kolossos",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "file": "photos/2411645.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Dresden-Wittenberger72.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Die Häuser 70 und 72 stammen ungefähr aus derselben Bauzeit.",
+          "source": "https://de.wikipedia.org/?curid=2411645"
+        },
+        {
+          "name": "Architektur",
+          "text": "Die beiden Mietshäuser nehmen mit ihren Eckfassaden aufeinander Bezug.",
+          "source": "https://de.wikipedia.org/?curid=2411645"
+        },
+        {
+          "name": "Kunst",
+          "text": "Vom Gehweg lassen sich die historistischen Fassaden der beiden Häuser vergleichen.",
+          "source": "https://de.wikipedia.org/?curid=2411645"
+        }
+      ]
+    },
+    {
+      "id": 2664286,
+      "revision": 233223510,
+      "title": "Villa Würzburger",
+      "name": "Villa Würzburger",
+      "articleCoordinates": {
+        "lat": 51.042222222222,
+        "lon": 13.774444444444
+      },
+      "lat": 51.0423631,
+      "lon": 13.7745697,
+      "district": "53",
+      "category": "Stadtgeschichte",
+      "excerpt": "Schilling & Graebner entwarfen diese Jugendstilvilla am Stresemannplatz.",
+      "meeting": "Öffentlicher Gehweg am Stresemannplatz vor der Nummer 7.",
+      "meetingSource": "https://www.openstreetmap.org/way/413957005",
+      "source": "https://de.wikipedia.org/?curid=2664286",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "author": "User:Kolossos",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "file": "photos/2664286.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Dresden-Striesen_Villa_W%C3%BCrzburger_Stresemannplatz_7.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Die denkmalgeschützte Villa wurde 1910 und 1911 gebaut.",
+          "source": "https://de.wikipedia.org/?curid=2664286"
+        },
+        {
+          "name": "Architektur",
+          "text": "Die breite Putzfassade und das Walmdach fassen den kompakten, zweigeschossigen Bau zusammen.",
+          "source": "https://de.wikipedia.org/?curid=2664286"
+        },
+        {
+          "name": "Kunst",
+          "text": "An der Balkonbrüstung sind Figuren mit Füllhorn und Früchtekorb zu sehen.",
+          "source": "https://de.wikipedia.org/?curid=2664286"
+        }
+      ]
+    },
+    {
+      "id": 2693250,
+      "revision": 268096083,
+      "title": "Feuerwache Striesen",
+      "name": "Feuerwache Striesen",
+      "articleCoordinates": {
+        "lat": 51.041388888889,
+        "lon": 13.793888888889
+      },
+      "lat": 51.0414473,
+      "lon": 13.7941693,
+      "district": "53",
+      "category": "Stadtgeschichte",
+      "excerpt": "Die denkmalgeschützte Feuerwache ist seit 1907 in Betrieb.",
+      "meeting": "Öffentlicher Gehweg an der Schlüterstraße, seitlich der Feuerwache. Einfahrten und Zufahrten freihalten.",
+      "meetingSource": "https://www.openstreetmap.org/way/61109327",
+      "source": "https://de.wikipedia.org/?curid=2693250",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "author": "Adornix",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "photos/2693250.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:FeuerwacheStriesenLinksStitch.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Die Wache entstand 1906 und 1907 nach Plänen von Stadtbaurat Hans Erlwein.",
+          "source": "https://de.wikipedia.org/?curid=2693250"
+        },
+        {
+          "name": "Architektur",
+          "text": "Die unterschiedlichen Baukörper und Dächer unterscheiden den Zweckbau von den benachbarten Wohnhäusern.",
+          "source": "https://de.wikipedia.org/?curid=2693250"
+        },
+        {
+          "name": "Kunst",
+          "text": "Vom öffentlichen Weg lassen sich die unterschiedlich geformten Dachpartien über den Gebäudeteilen vergleichen.",
+          "source": "https://de.wikipedia.org/?curid=2693250"
+        }
+      ]
+    },
+    {
+      "id": 4740102,
+      "revision": 270790336,
+      "title": "Landhaus Glasewaldtstraße 8",
+      "name": "Landhaus Charlotte Basté",
+      "articleCoordinates": {
+        "lat": 51.046466,
+        "lon": 13.804125
+      },
+      "lat": 51.0463803,
+      "lon": 13.8043452,
+      "district": "52",
+      "category": "Stadtgeschichte",
+      "excerpt": "Für die Hofschauspielerin Charlotte Basté entstand 1888 dieses Landhaus.",
+      "meeting": "Öffentlicher Fußweg an der Glasewaldtstraße bei Hausnummer 8.",
+      "meetingSource": "https://www.openstreetmap.org/way/1566877322",
+      "source": "https://de.wikipedia.org/?curid=4740102",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "author": "adornix",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "photos/4740102.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:WPGlasewaldstra%C3%9Fe_8.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Basté lebte hier mit ihrer Familie bis zum Ersten Weltkrieg.",
+          "source": "https://de.wikipedia.org/?curid=4740102"
+        },
+        {
+          "name": "Architektur",
+          "text": "Karl Emil Scherz plante den Bau, der zu den frühesten Häusern der Straße gehörte.",
+          "source": "https://de.wikipedia.org/?curid=4740102"
+        },
+        {
+          "name": "Kunst",
+          "text": "Mehrere Sinnsprüche schmücken die Außenfassade.",
+          "source": "https://de.wikipedia.org/?curid=4740102"
+        }
+      ]
+    },
+    {
+      "id": 4818882,
+      "revision": 265367914,
+      "title": "Schwesternwohnheim Tittmannstraße",
+      "name": "Schwesternwohnheim Tittmannstraße",
+      "articleCoordinates": {
+        "lat": 51.049324,
+        "lon": 13.783871
+      },
+      "lat": 51.0492327,
+      "lon": 13.7840681,
+      "district": "54",
+      "category": "Stadtgeschichte",
+      "excerpt": "Das Gebäude von 1955 diente den Krankenschwestern der benachbarten Medizinischen Akademie als Wohnheim.",
+      "meeting": "Gehweg der Tittmannstraße vor dem langgestreckten Wohnhaus.",
+      "meetingSource": "https://www.openstreetmap.org/way/222321498",
+      "source": "https://de.wikipedia.org/?curid=4818882",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "author": "Adornix",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "photos/4818882.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:SchwesternwohnheimTittmannstra%C3%9Fe.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Nach dem Ende der Nutzung als Schwesternwohnheim entstand hier wieder Wohnraum.",
+          "source": "https://de.wikipedia.org/?curid=4818882"
+        },
+        {
+          "name": "Architektur",
+          "text": "Die rund 110 Meter lange Front ist von der Tittmannstraße aus gut zu erkennen.",
+          "source": "https://de.wikipedia.org/?curid=4818882"
+        },
+        {
+          "name": "Kunst",
+          "text": "Reliefs am Haus zeigen Szenen aus dem Arbeitsalltag von Krankenschwestern.",
+          "source": "https://de.wikipedia.org/?curid=4818882"
+        }
+      ]
+    },
+    {
+      "id": 5978108,
+      "revision": 265091127,
+      "title": "Mietshaus Niederwaldstraße 37",
+      "name": "Löwenkopfpalais",
+      "articleCoordinates": {
+        "lat": 51.0461,
+        "lon": 13.8068
+      },
+      "lat": 51.0460075,
+      "lon": 13.8069525,
+      "district": "52",
+      "category": "Stadtgeschichte",
+      "excerpt": "Das Wohnhaus an der Niederwaldstraße 37 entstand 1896 und 1897.",
+      "meeting": "Öffentlicher Fußweg an der Ecke Niederwaldstraße und Voglerstraße.",
+      "meetingSource": "https://www.openstreetmap.org/way/1566311787",
+      "source": "https://de.wikipedia.org/?curid=5978108",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "author": "adornix",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "photos/5978108.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Niederwaldstra%C3%9Fe_37_Ecke.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Auftraggeber des freistehenden Mehrfamilienhauses war Emil Röhner.",
+          "source": "https://de.wikipedia.org/?curid=5978108"
+        },
+        {
+          "name": "Architektur",
+          "text": "Der Grundriss folgt der Straßenecke. Balkone und Giebel gliedern die Außenfronten.",
+          "source": "https://de.wikipedia.org/?curid=5978108"
+        },
+        {
+          "name": "Kunst",
+          "text": "Gelbe und dunkelviolette Backsteine betonen den Fassadenschmuck.",
+          "source": "https://de.wikipedia.org/?curid=5978108"
+        }
+      ]
+    },
+    {
+      "id": 10282318,
+      "revision": 272543853,
+      "title": "Märchenbrunnen (Dresden-Striesen)",
+      "name": "Märchenbrunnen im Hermann-Seidel-Park",
+      "articleCoordinates": {
+        "lat": 51.0462878,
+        "lon": 13.798466
+      },
+      "lat": 51.0462563,
+      "lon": 13.7984166,
+      "district": "52",
+      "category": "Brunnen",
+      "excerpt": "Der Brunnen von der Städte-Ausstellung 1903 steht seit 1930 im Hermann-Seidel-Park.",
+      "meeting": "Öffentlicher Parkweg unmittelbar am Märchenbrunnen.",
+      "meetingSource": "https://www.openstreetmap.org/way/23574626",
+      "source": "https://de.wikipedia.org/?curid=10282318",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "author": "adornix",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "photos/10282318.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:M%C3%A4rchenbrunnen_Ermelstra%C3%9Fe.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Die Brunnenanlage hatte nach der Ausstellung zunächst einen anderen Standort nahe dem späteren Hygienemuseum.",
+          "source": "https://de.wikipedia.org/?curid=10282318"
+        },
+        {
+          "name": "Architektur",
+          "text": "Der Entwurf stammt aus dem Büro Schilling & Graebner. Als Entwerferin kommt Paula Hietzig infrage.",
+          "source": "https://de.wikipedia.org/?curid=10282318"
+        },
+        {
+          "name": "Kunst",
+          "text": "Das heutige Metallbild zu Brüderchen und Schwesterchen ersetzt die bei der Umsetzung verloren gegangene Arbeit.",
+          "source": "https://de.wikipedia.org/?curid=10282318"
+        }
+      ]
+    },
+    {
+      "id": 12352152,
+      "revision": 261503445,
+      "title": "Zionskirche (Dresden-Striesen)",
+      "name": "Zionskirche Striesen",
+      "articleCoordinates": {
+        "lat": 51.047095,
+        "lon": 13.794537
+      },
+      "lat": 51.0471739,
+      "lon": 13.7943484,
+      "district": "52",
+      "category": "Kirche",
+      "excerpt": "Die methodistische Gemeinde weihte ihren Kirchenbau 1950 ein.",
+      "meeting": "Gehweg der Jacobistraße an der Ecke Augsburger Straße, außerhalb des Kirchengrundstücks.",
+      "meetingSource": "https://www.openstreetmap.org/way/23246947",
+      "source": "https://de.wikipedia.org/?curid=12352152",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "author": "Jörg Blobelt",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "photos/12352152.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:20080723070DR_Dresden-Striesen_Zionskirche_Augsburger_Stra%C3%9Fe_59.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Der Vorgängerstandort in der Pirnaischen Vorstadt wurde 1945 zerstört.",
+          "source": "https://de.wikipedia.org/?curid=12352152"
+        },
+        {
+          "name": "Architektur",
+          "text": "Karl August Alicke leitete den Neubau aus Ziegeln. Schmale Rundbogenfenster gliedern die verputzte Fassade.",
+          "source": "https://de.wikipedia.org/?curid=12352152"
+        },
+        {
+          "name": "Kunst",
+          "text": "Aus dem Jahr der Einweihung stammt auch die Jehmlich-Orgel.",
+          "source": "https://de.wikipedia.org/?curid=12352152"
+        }
+      ]
+    },
+    {
+      "id": 12648384,
+      "revision": 259960910,
+      "title": "Scharlach-Weißdornbäume Heubnerstraße",
+      "name": "Weißdorn an der Heubnerstraße",
+      "articleCoordinates": {
+        "lat": 51.040914,
+        "lon": 13.776117
+      },
+      "lat": 51.0409073,
+      "lon": 13.775948,
+      "district": "53",
+      "category": "Natur",
+      "excerpt": "Der Scharlach-Weißdorn an der Heubnerstraße ist als Naturdenkmal geschützt.",
+      "meeting": "Am öffentlichen Fußweg an der Heubnerstraße, neben der Baumreihe.",
+      "meetingSource": "https://www.openstreetmap.org/way/107294449",
+      "source": "https://de.wikipedia.org/?curid=12648384",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "author": "Z thomas",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "photos/12648384.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Scharlach_Wei%C3%9Fdornb%C3%A4ume_Dresden_2020-05-07_2_2.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Die geschützte Baumgruppe erstreckt sich über Abschnitte einer Straße zwischen Striesen und Johannstadt.",
+          "source": "https://de.wikipedia.org/?curid=12648384"
+        },
+        {
+          "name": "Architektur",
+          "text": "Die niedrigeren Kronen bilden eine eigene Reihe entlang der Heubnerstraße.",
+          "source": "https://de.wikipedia.org/?curid=12648384"
+        },
+        {
+          "name": "Kunst",
+          "text": "Im Frühjahr sind die Blüten weiß bis rosa, später fallen die scharlachroten Früchte auf.",
+          "source": "https://de.wikipedia.org/?curid=12648384"
+        }
+      ]
+    },
+    {
+      "id": 12780959,
+      "revision": 236483004,
+      "title": "Lutherlinde Striesen",
+      "name": "Lutherlinde auf dem Striesener Friedhof",
+      "articleCoordinates": {
+        "lat": 51.038611,
+        "lon": 13.798611
+      },
+      "lat": 51.0387081,
+      "lon": 13.7987051,
+      "district": "53",
+      "category": "Natur",
+      "excerpt": "Die Lutherlinde wurde 1883 im Eröffnungsjahr des Friedhofs gepflanzt.",
+      "meeting": "Friedhofsweg bei der Kapelle. Nur während der Öffnungszeiten und mit Rücksicht auf Trauernde.",
+      "meetingSource": "https://www.openstreetmap.org/way/30604668",
+      "source": "https://de.wikipedia.org/?curid=12780959",
+      "photo": {
+        "license": "CC BY-SA 4.0",
+        "author": "DynaMoToR",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "photos/12780959.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Lutherlinde_Striesen_Sommer_(1).jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Die Pflanzung erinnerte an Martin Luthers 400. Geburtstag.",
+          "source": "https://de.wikipedia.org/?curid=12780959"
+        },
+        {
+          "name": "Architektur",
+          "text": "Die Linde steht nahe der Kapelle und gehört zum historischen Bestand des denkmalgeschützten Friedhofs.",
+          "source": "https://de.wikipedia.org/?curid=12780959"
+        },
+        {
+          "name": "Kunst",
+          "text": "Das Foto zeigt die Linde im Sommer und hilft dabei, sie vom Friedhofsweg aus zu erkennen.",
+          "source": "https://de.wikipedia.org/?curid=12780959"
+        }
+      ]
+    },
+    {
+      "id": 3859155,
+      "revision": 259433258,
+      "title": "Brücke-Villa",
+      "name": "Brücke-Villa",
+      "articleCoordinates": {
+        "lat": 51.049595,
+        "lon": 13.810064
+      },
+      "lat": 51.0496756,
+      "lon": 13.8099793,
+      "district": "51",
+      "category": "Stadtgeschichte",
+      "excerpt": "Die Jugendstilvilla wurde als deutsch-tschechische Begegnungsstätte bekannt.",
+      "meeting": "Öffentlicher Gehweg der Reinhold-Becker-Straße an der Ecke Tolkewitzer Straße.",
+      "meetingSource": "https://www.openstreetmap.org/way/56145525",
+      "source": "https://de.wikipedia.org/?curid=3859155",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "author": "Don-kun, Kolossos",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "photos/3859155.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Tolkewitzer_Stra%C3%9Fe_2011-09_024.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Das Brücke/Most-Zentrum nutzte die Villa bis 2017 für Begegnung und Bildung.",
+          "source": "https://de.wikipedia.org/?curid=3859155"
+        },
+        {
+          "name": "Architektur",
+          "text": "Das denkmalgeschützte Haus gehört zu den Jugendstilbauten an der Tolkewitzer Straße.",
+          "source": "https://de.wikipedia.org/?curid=3859155"
+        },
+        {
+          "name": "Kunst",
+          "text": "Das Foto zeigt die Fassadengliederung der Villa von der Straßenkreuzung aus.",
+          "source": "https://de.wikipedia.org/?curid=3859155"
+        }
+      ]
+    },
+    {
+      "id": 4582981,
+      "revision": 260937944,
+      "title": "Ruderzentrum Blasewitz",
+      "name": "Ruderzentrum Blasewitz",
+      "articleCoordinates": {
+        "lat": 51.048316,
+        "lon": 13.812484
+      },
+      "lat": 51.0484252,
+      "lon": 13.8128489,
+      "district": "51",
+      "category": "Stadtgeschichte",
+      "excerpt": "Das Dach aus vier Betonschalen prägt das Ruderzentrum am Elbufer.",
+      "meeting": "Auf dem öffentlichen Uferweg neben dem Ruderzentrum. Auf Radverkehr achten.",
+      "meetingSource": "https://www.openstreetmap.org/way/24641140",
+      "source": "https://de.wikipedia.org/?curid=4582981",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "author": "Paulae",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "photos/4582981.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Ruderzentrum_Blasewitz.JPG"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Das Wassersportzentrum entstand von 1970 bis 1972 und steht seit 2008 unter Denkmalschutz.",
+          "source": "https://de.wikipedia.org/?curid=4582981"
+        },
+        {
+          "name": "Architektur",
+          "text": "Ulrich Müther entwarf die gekrümmten Dachschalen. Sie lassen durch ihre Anordnung Tageslicht ins Gebäude.",
+          "source": "https://de.wikipedia.org/?curid=4582981"
+        },
+        {
+          "name": "Kunst",
+          "text": "Vom Uferweg ist gut zu erkennen, wie die Dachflächen aufspringen und wieder zusammenlaufen.",
+          "source": "https://de.wikipedia.org/?curid=4582981"
+        }
+      ]
+    },
+    {
+      "id": 4888879,
+      "revision": 232906361,
+      "title": "Villa Marie (Dresden)",
+      "name": "Villa Marie am Blauen Wunder",
+      "articleCoordinates": {
+        "lat": 51.053047222222,
+        "lon": 13.808361111111
+      },
+      "lat": 51.0528513,
+      "lon": 13.8084136,
+      "district": "51",
+      "category": "Stadtgeschichte",
+      "excerpt": "Die Villa aus der Zeit um 1860 war in den 1980er-Jahren ein Treffpunkt der Dresdner Kunstszene.",
+      "meeting": "Öffentlicher Fußweg im Fährgäßchen. Die Ortskarte lässt sich vom Weg aus öffnen.",
+      "meetingSource": "https://www.openstreetmap.org/way/648532447",
+      "source": "https://de.wikipedia.org/?curid=4888879",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "author": "Paulae",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "photos/4888879.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Villa_Marie_Dresden_1.JPG"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Das Haus entstand für Friedrich Pötzsch. Jahrzehnte später nutzten Künstlerinnen und Künstler die Villa als Galerie.",
+          "source": "https://de.wikipedia.org/?curid=4888879"
+        },
+        {
+          "name": "Architektur",
+          "text": "Fachwerk, Erker und der markante Turm geben dem Haus sein Aussehen.",
+          "source": "https://de.wikipedia.org/?curid=4888879"
+        },
+        {
+          "name": "Kunst",
+          "text": "August Kotzsch fotografierte die Villa bereits 1863. In der DDR-Zeit erschien sie auch als Filmkulisse.",
+          "source": "https://de.wikipedia.org/?curid=4888879"
+        }
+      ]
+    },
+    {
+      "id": 12145627,
+      "revision": 257265278,
+      "title": "Stieleichen Hüblerstraße",
+      "name": "Stieleiche an der Hüblerstraße",
+      "articleCoordinates": {
+        "lat": 51.050894,
+        "lon": 13.802714
+      },
+      "lat": 51.0509803,
+      "lon": 13.8029583,
+      "district": "51",
+      "category": "Natur",
+      "excerpt": "Die alte Stieleiche erinnert an die Zeit vor der Villenbebauung.",
+      "meeting": "Öffentlicher Fußweg an der Hüblerstraße im Bereich der Nummer 23.",
+      "meetingSource": "https://www.openstreetmap.org/way/30120396",
+      "source": "https://de.wikipedia.org/?curid=12145627",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "author": "Z thomas",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "photos/12145627.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Stieleichenh%C3%BCblerstra%C3%9Fedresden_-_4.jpeg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Messungen deuten darauf hin, dass die beiden einstigen Stieleichen schon um 1650 standen.",
+          "source": "https://de.wikipedia.org/?curid=12145627"
+        },
+        {
+          "name": "Architektur",
+          "text": "Als an der Hüblerstraße Wohnhäuser entstanden, blieben die damaligen Bäume Teil des Straßenbilds.",
+          "source": "https://de.wikipedia.org/?curid=12145627"
+        },
+        {
+          "name": "Kunst",
+          "text": "Das Fotomotiv dokumentiert das Naturdenkmal. Eine der beiden damaligen Eichen wurde 2025 gefällt.",
+          "source": "https://de.wikipedia.org/?curid=12145627"
+        }
+      ]
+    },
+    {
+      "id": 6150290,
+      "revision": 251973444,
+      "title": "Villa Käthe-Kollwitz-Ufer 92",
+      "name": "Villa Morgenstern am Elbufer",
+      "articleCoordinates": {
+        "lat": 51.05815,
+        "lon": 13.79752
+      },
+      "lat": 51.0582022,
+      "lon": 13.7975589,
+      "district": "51",
+      "category": "Stadtgeschichte",
+      "excerpt": "Architekt Kurt Diestel baute die Villa 1896 und 1897.",
+      "meeting": "Südlicher Gehweg am Käthe-Kollwitz-Ufer bei Nummer 92.",
+      "meetingSource": "https://www.openstreetmap.org/way/1111827748",
+      "source": "https://de.wikipedia.org/?curid=6150290",
+      "photo": {
+        "license": "CC BY 3.0",
+        "author": "Z thomas",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "file": "photos/6150290.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:K%C3%A4thekollwitzufer92_dresden.JPG"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Der Name erinnert an den früheren Bewohner Kurt Morgenstern.",
+          "source": "https://de.wikipedia.org/?curid=6150290"
+        },
+        {
+          "name": "Architektur",
+          "text": "Fachwerk im Obergeschoss und ein seitlicher Treppenturm prägen das Landhaus.",
+          "source": "https://de.wikipedia.org/?curid=6150290"
+        },
+        {
+          "name": "Kunst",
+          "text": "Der steile Fachwerkgiebel und die Turmhaube heben sich vom verputzten Unterbau ab.",
+          "source": "https://de.wikipedia.org/?curid=6150290"
+        }
+      ]
+    },
+    {
+      "id": 7540037,
+      "revision": 232897754,
+      "title": "Rathaus Blasewitz",
+      "name": "Rathaus Blasewitz",
+      "articleCoordinates": {
+        "lat": 51.052568,
+        "lon": 13.805702
+      },
+      "lat": 51.0525004,
+      "lon": 13.8055946,
+      "district": "51",
+      "category": "Stadtgeschichte",
+      "excerpt": "Das frühere Rathaus begann als Schulhaus nach einem Entwurf von Gottfried Semper.",
+      "meeting": "Öffentlicher Gehweg an der Naumannstraße bei Nummer 5.",
+      "meetingSource": "https://www.openstreetmap.org/way/1111827729",
+      "source": "https://de.wikipedia.org/?curid=7540037",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "author": "adornix",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "photos/7540037.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:B%C3%BCrgerhaus_Blasewitz_von_Westen.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Die Gemeinde eröffnete die Schule 1851 und nutzte das Gebäude später als Rathaus.",
+          "source": "https://de.wikipedia.org/?curid=7540037"
+        },
+        {
+          "name": "Architektur",
+          "text": "Emil Wägner baute das Gebäude 1890 um, Karl Emil Scherz plante einen weiteren Anbau.",
+          "source": "https://de.wikipedia.org/?curid=7540037"
+        },
+        {
+          "name": "Kunst",
+          "text": "Eine Gedenktafel erinnert an den Komponisten Johann Gottlieb Naumann und die Finanzierung der Schule.",
+          "source": "https://de.wikipedia.org/?curid=7540037"
+        }
+      ]
+    },
+    {
+      "id": 4933252,
+      "revision": 229623627,
+      "title": "Haus Dr. Geyer",
+      "name": "Haus Dr. Geyer",
+      "articleCoordinates": {
+        "lat": 51.033862,
+        "lon": 13.776705
+      },
+      "lat": 51.0339908,
+      "lon": 13.7768339,
+      "district": "57",
+      "category": "Stadtgeschichte",
+      "excerpt": "Das Wohnhaus für den Dresdner Arzt Kurt Geyer entstand 1934 und 1935.",
+      "meeting": "Öffentlicher Gehweg an der Herkulesstraße bei Nummer 4. Das Grundstück bleibt privat.",
+      "meetingSource": "https://www.openstreetmap.org/way/52464343",
+      "source": "https://de.wikipedia.org/?curid=4933252",
+      "photo": {
+        "license": "CC BY 3.0",
+        "author": "Paulae",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "file": "photos/4933252.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Dresden-Striesen_Haus_Dr._Geyer.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Adam Gutjahr entwarf das Haus für die Familie Geyer.",
+          "source": "https://de.wikipedia.org/?curid=4933252"
+        },
+        {
+          "name": "Architektur",
+          "text": "Das Haus gehört zu den wenigen erhaltenen privaten Dresdner Wohnbauten aus der Zeit von 1933 bis 1945.",
+          "source": "https://de.wikipedia.org/?curid=4933252"
+        },
+        {
+          "name": "Kunst",
+          "text": "Die handwerkliche Verarbeitung und naturbelassene Materialien gehören zu den Merkmalen, die das Haus auszeichnen.",
+          "source": "https://de.wikipedia.org/?curid=4933252"
+        }
+      ]
+    },
+    {
+      "id": 11571807,
+      "revision": 272233192,
+      "title": "Schafbrunnen (Dresden)",
+      "name": "Schafbrunnen in Gruna",
+      "articleCoordinates": {
+        "lat": 51.03378,
+        "lon": 13.7839
+      },
+      "lat": 51.0337829,
+      "lon": 13.7836554,
+      "district": "57",
+      "category": "Brunnen",
+      "excerpt": "Charlotte Sommer-Landgraf gestaltete den Wandbrunnen mit acht ruhenden Schafen.",
+      "meeting": "Öffentlicher Fußweg am Bielatalweg, nahe der Stadtteilbibliothek Gruna.",
+      "meetingSource": "https://www.openstreetmap.org/way/31799654",
+      "source": "https://de.wikipedia.org/?curid=11571807",
+      "photo": {
+        "license": "CC BY 3.0",
+        "author": "Paulae",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "file": "photos/11571807.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Dresden_Gruna_Schafbrunnen_Charlotte_Sommer-Landgraf.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Der Brunnen an der Südseite des Flachbaus wurde vor 1991 stillgelegt.",
+          "source": "https://de.wikipedia.org/?curid=11571807"
+        },
+        {
+          "name": "Architektur",
+          "text": "In die Wandgestaltung sind eine kleine Brunnenschale und ein Wasserspeier integriert.",
+          "source": "https://de.wikipedia.org/?curid=11571807"
+        },
+        {
+          "name": "Kunst",
+          "text": "Ein getriebener Schafskopf aus Metall sitzt zwischen den Schafen des Steinreliefs.",
+          "source": "https://de.wikipedia.org/?curid=11571807"
+        }
+      ]
+    },
+    {
+      "id": 4014389,
+      "revision": 260834479,
+      "title": "Lichtdruck-Werkstatt-Museum",
+      "name": "Ort der Lichtdruck-Werkstatt",
+      "articleCoordinates": {
+        "lat": 51.035,
+        "lon": 13.800833333333
+      },
+      "lat": 51.0353653,
+      "lon": 13.8012,
+      "district": "57",
+      "category": "Industriekultur",
+      "excerpt": "Im Druckhaus wurde 1994 eine historische Lichtdruck-Werkstatt zum Museum.",
+      "meeting": "Öffentlicher Gehweg der Eibenstocker Straße nahe der Bärensteiner Straße. Das Druckhaus nur von außen ansehen.",
+      "meetingSource": "https://www.openstreetmap.org/way/23798001",
+      "source": "https://de.wikipedia.org/?curid=4014389",
+      "photo": {
+        "license": "CC BY-SA 3.0",
+        "author": "DynaMoToR",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "photos/4014389.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Druckhaus_Dresden.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Vier ältere Maschinen kamen aus einer früheren Lichtdruckanstalt an diesen Standort.",
+          "source": "https://de.wikipedia.org/?curid=4014389"
+        },
+        {
+          "name": "Architektur",
+          "text": "Die Werkstatt befand sich im Druckhaus an der Bärensteiner Straße. Die Ortskarte führt zur Ecke an der öffentlichen Straße.",
+          "source": "https://de.wikipedia.org/?curid=4014389"
+        },
+        {
+          "name": "Kunst",
+          "text": "Der Lichtdruck kann feine Halbtöne übertragen und eignete sich zur Reproduktion von Fotografien und Grafiken.",
+          "source": "https://de.wikipedia.org/?curid=4014389"
+        }
+      ]
+    },
+    {
+      "id": 5684623,
+      "revision": 224692516,
+      "title": "Villa Karcherallee 11 (Dresden)",
+      "name": "Ort der Villa Karcherallee 11",
+      "articleCoordinates": {
+        "lat": 51.0360738,
+        "lon": 13.77761099
+      },
+      "lat": 51.036081,
+      "lon": 13.7775926,
+      "district": "57",
+      "category": "Stadtgeschichte",
+      "excerpt": "Ein historisches Foto zeigt die um 1900 errichtete Jugendstilvilla an ihrem früheren Standort.",
+      "meeting": "Öffentlicher Fußweg an der Karcherallee auf Höhe der früheren Villa.",
+      "meetingSource": "https://www.openstreetmap.org/way/497238536",
+      "source": "https://de.wikipedia.org/?curid=5684623",
+      "photo": {
+        "license": "Public domain",
+        "author": "Unbekannt",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "file": "photos/5684623.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Villa_in_Dresden_Karcher-Allee_11_Architekt_Heino_Otto_Dresden.jpg"
+      },
+      "topics": [
+        {
+          "name": "Geschichte",
+          "text": "Heino Otto entwarf den Bau für den Arzt Emil Robert Roesch. Die Villa ist heute nicht mehr erhalten.",
+          "source": "https://de.wikipedia.org/?curid=5684623"
+        },
+        {
+          "name": "Architektur",
+          "text": "Die frühere Villa war einer von mehreren Jugendstilbauten, die Otto um 1900 in Dresden entwarf.",
+          "source": "https://de.wikipedia.org/?curid=5684623"
+        },
+        {
+          "name": "Kunst",
+          "text": "Der Bildhauer Hugo Hahn schuf den plastischen Schmuck. Die historische Aufnahme zeigt den Bau vor seiner Zerstörung.",
+          "source": "https://de.wikipedia.org/?curid=5684623"
         }
       ]
     }

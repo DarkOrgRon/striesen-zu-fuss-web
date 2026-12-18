@@ -1,4 +1,4 @@
-const cacheName = 'striesen-shell-v10';
+const cacheName = 'striesen-shell-v11';
 const photoCacheName = 'striesen-photos-v1';
 const photoLimit = 20;
 const shell = [
